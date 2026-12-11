@@ -1,0 +1,25 @@
+# ORION IT SOLUTIONS
+
+> Web development, interactive 3D websites, AI voice agents, workflow automation and video editing from Lahore, Pakistan for businesses worldwide.
+
+Muhammad Mayer Chishty (Mayer) works with ORION IT SOLUTIONS in Lahore, Pakistan. Serving Pakistan, the United States, United Kingdom, United Arab Emirates, Australia and businesses worldwide.
+
+## Services
+- Web Development & Interactive 3D / Scrollytelling: React, Vite, UI/UX and performance.
+- AI Voice Agents & Workflow Automation: inbound/outbound calls, appointments and connected workflows.
+- Video Editing & Brand Visuals: commercial editing, motion graphics, reels and promotional visuals.
+
+## Official pages
+- [Home](https://orionitsolutions.pro/)
+- [AI voice agents](https://orionitsolutions.pro/ai-voice-agents-for-business)
+- [Services](https://orionitsolutions.pro/#services)
+- [Projects](https://orionitsolutions.pro/#projects)
+- [Mayer](https://orionitsolutions.pro/#founder)
+- [Credentials](https://orionitsolutions.pro/#certifications)
+- [Pricing](https://orionitsolutions.pro/#pricing)
+- [Contact](https://orionitsolutions.pro/#contact)
+- [Detailed reference](https://orionitsolutions.pro/llms-full.txt)
+
+## Contact
+- Email: muhammadmayerchishty@gmail.com
+- Phone / WhatsApp: +92 316 4338095

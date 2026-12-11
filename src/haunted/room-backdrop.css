@@ -1,0 +1,68 @@
+﻿.orion-room-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #0d1618;
+}
+.orion-room-art, .orion-room-art::after, .orion-room-grain {
+  position: absolute;
+  inset: 0;
+}
+.orion-room-art {
+  background: radial-gradient(ellipse at 60% 48%, #3a1520, #101b1e 55%, #08090b);
+  animation: orion-room-enter 420ms ease both;
+}
+.orion-room-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.orion-room-art img[hidden] { display: none; }
+.orion-room-art::after {
+  content: '';
+  background: linear-gradient(0deg, #050506eb, #05050664 45%, #050506bf),
+    linear-gradient(90deg, #09080bd3, transparent 51%, #081a1d65);
+}
+.orion-room-backdrop[data-room='exterior'] .orion-room-art::after {
+  background: linear-gradient(90deg, #07070beb 4%, #07070bc8 35%, #07070b35 70%),
+    linear-gradient(0deg, #050506db, transparent 32%, #0505063d);
+}
+.orion-room-grain {
+  opacity: 0.06;
+  background: repeating-conic-gradient(#fff 0 25%, #000 0 50%) 50% / 3px 5px;
+}
+.orion-room-shell main { scroll-margin-top: 96px; }
+.orion-room-shell footer { position: relative; z-index: 11; }
+.orion-room-shell .haunted-home-content .haunted-hero-word { display: inline-block; white-space: pre; }
+@keyframes orion-room-enter { from { opacity: 0.25; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .orion-room-art { animation: none; }
+}
+.orion-pano-host{position:absolute;inset:0;opacity:.55;pointer-events:auto}
+.orion-pano-host .pano-hotspots,.orion-pano-host .pano-tilt{display:none}
+.orion-room-shell main>section,.orion-room-shell main>div>section{scroll-margin-top:104px}
+.orion-pano-host{opacity:.85}
+.orion-room-backdrop[data-exploring=true]{z-index:35;pointer-events:auto}
+.orion-room-backdrop[data-exploring=true] .orion-pano-host{opacity:1}
+.orion-explore-toggle{position:fixed;bottom:24px;left:24px;z-index:36;padding:12px 18px;min-height:44px;border:1px solid #aa626c;border-radius:24px;background:#0a1113ec;color:#fff4e8;font:11px var(--font-mono);letter-spacing:.08em;cursor:pointer;max-width:calc(100vw - 130px)}
+.orion-explore-toggle:focus-visible{outline:2px solid white;outline-offset:4px}
+.orion-cinema-fog{position:absolute;inset:-15%;pointer-events:none;opacity:.28;background:radial-gradient(ellipse at 25% 85%,#8a9e9f55,transparent 44%),radial-gradient(ellipse at 85% 60%,#730c2044,transparent 40%);animation:orion-fog-drift 28s ease-in-out infinite alternate}
+@keyframes orion-fog-drift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+@media(prefers-reduced-motion:reduce){.orion-cinema-fog{animation:none}}
+/* Static grading keeps animation on the compositor: only transform and opacity move. */
+.orion-cinema-grade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#09292e45,transparent 48%,#64122032),radial-gradient(ellipse at 50% 45%,transparent 30%,#020507b0 100%);mix-blend-mode:multiply}
+.orion-room-backdrop[data-exploring=true] .orion-cinema-grade{background:linear-gradient(125deg,#14383b24,transparent 55%,#68112520),radial-gradient(ellipse,transparent 46%,#0205079c)}
+.orion-pano-host .pano-canvas{filter:contrast(1.07) saturate(.88)}
+.orion-room-backdrop[data-exploring=true]::after{content:'';position:absolute;inset:0;pointer-events:none;border-block:clamp(12px,4vh,44px) solid #030406d9}
+.spectral-hands{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;contain:paint}
+.spectral-hand{position:absolute;width:clamp(150px,23vw,330px);height:auto;opacity:.42;filter:brightness(.65) contrast(1.15);mask-image:linear-gradient(0deg,transparent,#000 28%);will-change:transform}
+.spectral-hand-left{left:-8%;top:24%;transform:rotate(20deg);animation:spectral-reach 19s ease-in-out infinite alternate}
+.spectral-hand-right{right:-9%;bottom:8%;transform:scaleX(-1) rotate(18deg);animation:spectral-reach-right 23s ease-in-out infinite alternate}
+@keyframes spectral-reach{from{transform:translate3d(-12px,18px,0) rotate(14deg);opacity:.22}to{transform:translate3d(10px,-8px,0) rotate(23deg);opacity:.42}}
+@keyframes spectral-reach-right{from{transform:translate3d(18px,20px,0) scaleX(-1) rotate(10deg);opacity:.18}to{transform:translate3d(-7px,-10px,0) scaleX(-1) rotate(20deg);opacity:.35}}
+[data-cinema-paused=true] .orion-cinema-fog,[data-cinema-paused=true] .spectral-hand{animation-play-state:paused}
+@media(max-width:820px){.spectral-hand{width:160px;opacity:.22}.spectral-hand-left{left:-80px}.spectral-hand-right{right:-85px}.orion-explore-toggle{bottom:16px;left:12px;font-size:9px}.orion-room-backdrop[data-exploring=true]::after{border-block-width:16px}}
+@media(prefers-reduced-motion:reduce){.spectral-hand{animation:none;will-change:auto}.orion-room-art{animation:none}}
+.spectral-hands[data-active=false] .spectral-hand{animation-play-state:paused}

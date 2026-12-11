@@ -1,0 +1,857 @@
+﻿:root {
+  /* High-Contrast Cinema Horror Poster Palette */
+  --bg-obsidian: #030304;
+  --bg-midnight: #030304;
+  --bg-surface: #070709;
+  --bg-surface-2: #0F0F13;
+  --bg-surface-hover: #141216;
+  --border-glass: rgba(196, 18, 28, 0.24);
+  --border-glass-bright: rgba(255, 42, 54, 0.56);
+
+  --color-blood: #C4121C;
+  --color-blood-bright: #FF2A36;
+  --color-blood-dark: #5C060B;
+  --color-primary: #C4121C;
+  --color-violet: #5C060B;
+  --color-gold: #FF2A36;
+  --color-ai-green: #22C55E;
+
+  --text-bone: #F1EBDD;
+  --text-primary: #F1EBDD;
+  --text-secondary: #ABA59A;
+  --text-muted: #6F6B62;
+
+  --gradient-signature: linear-gradient(90deg, #FF2A36 0%, #C4121C 58%, #F1EBDD 100%);
+  --gradient-blood-button: linear-gradient(135deg, #FF2A36 0%, #C4121C 54%, #5C060B 100%);
+  --gradient-signature-glow: linear-gradient(135deg, rgba(196, 18, 28, 0.34) 0%, rgba(92, 6, 11, 0.36) 100%);
+
+  --font-display: 'Anton', 'Oswald', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-card: 20px;
+  --section-py: 128px;
+  --container-max: 1280px;
+  --ease-orion: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-py: 96px;
+  }
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-bone);
+  font-family: var(--font-body);
+  scroll-behavior: auto;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-bone);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+  overflow-x: hidden;
+  margin: 0;
+}
+
+/* Global accessible blood-red focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--color-blood-bright);
+  outline-offset: 3px;
+}
+
+/* Keep native OS cursor always visible; custom red pill trails beside it */
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+
+.font-body {
+  font-family: var(--font-body);
+  font-style: normal;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.horror-title-glow {
+  text-shadow:
+    0 0 18px rgba(255, 42, 54, 0.56),
+    0 0 42px rgba(196, 18, 28, 0.58),
+    0 4px 14px rgba(0, 0, 0, 0.96);
+}
+
+/* Distressed / rough-edged poster treatment ONLY on display titles */
+.horror-distressed-title {
+  filter: url(#orion-horror-distress)
+    drop-shadow(0 0 22px rgba(196, 18, 28, 0.62))
+    drop-shadow(0 4px 12px rgba(0, 0, 0, 0.96));
+}
+
+/* Signature Crimson Gradient Text Fill */
+.text-signature-gradient {
+  background: linear-gradient(90deg, #FF2A36 0%, #C4121C 52%, #F1EBDD 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 0 24px rgba(255, 42, 54, 0.52));
+}
+
+/* Top Crimson Spotlight Cone on Major Sections */
+.horror-section-spotlight {
+  position: relative;
+}
+
+.horror-section-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    conic-gradient(
+      from 180deg at 50% -6%,
+      transparent 140deg,
+      rgba(196, 18, 28, 0.14) 168deg,
+      rgba(255, 42, 54, 0.24) 180deg,
+      rgba(196, 18, 28, 0.14) 192deg,
+      transparent 220deg
+    ),
+    radial-gradient(
+      ellipse 72% 48% at 50% 0%,
+      rgba(196, 18, 28, 0.24) 0%,
+      rgba(92, 6, 11, 0.12) 45%,
+      transparent 78%
+    );
+}
+
+/* Ink-Smoke Obsidian Horror Panel Card */
+@keyframes horrorCardHoverFlicker {
+  0% {
+    box-shadow:
+      inset 0 0 26px rgba(196, 18, 28, 0.22),
+      0 24px 60px -12px rgba(0, 0, 0, 0.98),
+      0 0 24px rgba(196, 18, 28, 0.25);
+  }
+  26% {
+    box-shadow:
+      inset 0 0 54px rgba(255, 42, 54, 0.38),
+      0 28px 72px -12px rgba(0, 0, 0, 0.98),
+      0 0 54px rgba(255, 42, 54, 0.52);
+  }
+  48% {
+    box-shadow:
+      inset 0 0 20px rgba(92, 6, 11, 0.24),
+      0 26px 68px -12px rgba(0, 0, 0, 0.98),
+      0 0 22px rgba(196, 18, 28, 0.22);
+  }
+  75%,
+  100% {
+    box-shadow:
+      inset 0 0 42px rgba(196, 18, 28, 0.28),
+      inset 0 1px 0 0 rgba(255, 42, 54, 0.45),
+      0 30px 76px -12px rgba(0, 0, 0, 0.98),
+      0 0 46px rgba(196, 18, 28, 0.42);
+  }
+}
+
+.orion-glass-card {
+  position: relative;
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(ellipse 85% 65% at 15% 10%, rgba(92, 6, 11, 0.16) 0%, transparent 62%),
+    radial-gradient(ellipse 80% 70% at 88% 92%, rgba(196, 18, 28, 0.1) 0%, transparent 65%),
+    linear-gradient(165deg, rgba(14, 11, 13, 0.96) 0%, rgba(5, 5, 7, 0.985) 100%);
+  border: 1px solid rgba(196, 18, 28, 0.28);
+  box-shadow:
+    inset 0 0 26px rgba(196, 18, 28, 0.12),
+    inset 0 1px 0 0 rgba(255, 42, 54, 0.26),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.03),
+    0 26px 68px -14px rgba(0, 0, 0, 0.98);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  overflow: hidden;
+  transform: perspective(1200px) translate3d(0, 0, 0);
+  transition:
+    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orion-glass-card:hover {
+  transform: perspective(1200px) translate3d(0, -6px, 0);
+  border-color: rgba(255, 42, 54, 0.72);
+  animation: horrorCardHoverFlicker 0.38s ease-out forwards;
+  box-shadow:
+    inset 0 0 42px rgba(196, 18, 28, 0.28),
+    inset 0 1px 0 0 rgba(255, 42, 54, 0.45),
+    0 30px 76px -12px rgba(0, 0, 0, 0.98),
+    0 0 46px rgba(196, 18, 28, 0.42);
+}
+
+.orion-card-lift {
+  transform: perspective(1200px) translate3d(0, 0, 0);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orion-card-lift:hover {
+  transform: perspective(1200px) translate3d(0, -6px, 0);
+  border-color: rgba(255, 42, 54, 0.72);
+  animation: horrorCardHoverFlicker 0.38s ease-out forwards;
+  box-shadow:
+    0 30px 76px -12px rgba(0, 0, 0, 0.98),
+    0 0 48px rgba(196, 18, 28, 0.45);
+}
+
+/* Torn-edge crimson cinema block accent */
+.horror-torn-strip {
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 82%,
+    92% 96%,
+    84% 78%,
+    73% 98%,
+    62% 80%,
+    51% 94%,
+    40% 76%,
+    29% 96%,
+    17% 80%,
+    8% 94%,
+    0% 82%
+  );
+}
+
+/* Mid tier: cap card blur to 12px for smoother GPU compositing */
+html[data-device-tier="mid"] .orion-glass-card {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Low tier: disable backdrop-filter on cards and use solid ink fill */
+html[data-device-tier="low"] .orion-glass-card,
+html[data-device-tier="low"] #projects [data-project-index] {
+  background: #070709;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-device-tier="low"] .orion-glass-card::before {
+  display: none;
+}
+
+/* Ensure table panels and rows inside Projects, AI Workflows, and Certifications are always visible */
+.horror-table-panel,
+.horror-table-row {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Lightweight CSS Atmospheric Star & Ember Backdrop */
+.orion-css-starfield {
+  background-color: #030304;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(241, 235, 221, 0.62) 50%, transparent 100%),
+    radial-gradient(1px 1px at 28% 42%, rgba(168, 163, 152, 0.45) 50%, transparent 100%),
+    radial-gradient(2px 2px at 46% 14%, rgba(255, 42, 54, 0.88) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 64% 34%, rgba(241, 235, 221, 0.54) 50%, transparent 100%),
+    radial-gradient(2px 2px at 82% 22%, rgba(196, 18, 28, 0.88) 50%, transparent 100%),
+    radial-gradient(1px 1px at 18% 68%, rgba(255, 42, 54, 0.72) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 37% 82%, rgba(241, 235, 221, 0.5) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 56% 62%, rgba(168, 163, 152, 0.46) 50%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 74% 76%, rgba(196, 18, 28, 0.78) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 91% 58%, rgba(241, 235, 221, 0.54) 50%, transparent 100%),
+    radial-gradient(circle at 24% 26%, rgba(196, 18, 28, 0.2) 0%, transparent 48%),
+    radial-gradient(circle at 76% 68%, rgba(92, 6, 11, 0.28) 0%, transparent 54%);
+  background-size:
+    320px 320px,
+    280px 280px,
+    360px 360px,
+    260px 260px,
+    420px 420px,
+    300px 300px,
+    340px 340px,
+    240px 240px,
+    380px 380px,
+    290px 290px,
+    100% 100%,
+    100% 100%;
+}
+
+/* Cursor-following faint blood-red spotlight inside cards */
+.orion-glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 42, 54, 0.22),
+    rgba(92, 6, 11, 0.14) 38%,
+    transparent 68%
+  );
+  opacity: var(--spotlight-opacity, 0);
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ==========================================================================
+   Global Cinema Horror Atmosphere Overlays (CSS-only, lightweight, pointer-events:none)
+   ========================================================================== */
+@keyframes horrorFogDriftA {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+}
+
+@keyframes horrorFogDriftB {
+  0% {
+    transform: translate3d(4%, 2%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-4%, -3%, 0) scale(0.98);
+  }
+  100% {
+    transform: translate3d(4%, 2%, 0) scale(1.04);
+  }
+}
+
+.horror-atmosphere-fog {
+  position: fixed;
+  inset: -12%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.horror-fog-layer-a {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 62% 44% at 14% 18%, rgba(196, 18, 28, 0.22) 0%, transparent 66%),
+    radial-gradient(ellipse 58% 46% at 86% 78%, rgba(196, 18, 28, 0.2) 0%, transparent 70%),
+    radial-gradient(ellipse 66% 38% at 50% 6%, rgba(190, 210, 236, 0.055) 0%, transparent 68%);
+  animation: horrorFogDriftA 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.horror-fog-layer-b {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 64% 48% at 78% 18%, rgba(18, 12, 16, 0.72) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 48% at 24% 84%, rgba(92, 6, 11, 0.28) 0%, transparent 72%);
+  animation: horrorFogDriftB 32s ease-in-out infinite;
+  will-change: transform;
+}
+
+.horror-atmosphere-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(
+    ellipse 80% 74% at 50% 44%,
+    rgba(3, 3, 4, 0) 28%,
+    rgba(3, 3, 4, 0.68) 74%,
+    rgba(3, 3, 4, 0.97) 100%
+  );
+}
+
+.horror-atmosphere-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.065;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Faint random light-flicker across the whole viewport every ~13s */
+@keyframes horrorGlobalPageFlicker {
+  0%,
+  85%,
+  90.2%,
+  100% {
+    opacity: 0;
+  }
+  86.1% {
+    opacity: 0.14;
+  }
+  86.8% {
+    opacity: 0.02;
+  }
+  87.5% {
+    opacity: 0.18;
+  }
+  88.4% {
+    opacity: 0;
+  }
+  91% {
+    opacity: 0.09;
+  }
+  91.6% {
+    opacity: 0;
+  }
+}
+
+.horror-page-flicker {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(255, 42, 54, 0.14) 0%,
+    rgba(3, 3, 4, 0.85) 75%
+  );
+  animation: horrorGlobalPageFlicker 13.5s linear infinite;
+}
+
+/* CSS-only Floating Dust & Crimson Ember Particles */
+@keyframes horrorEmberRiseA {
+  0% {
+    transform: translate3d(0, 12vh, 0);
+  }
+  50% {
+    transform: translate3d(18px, -18vh, 0);
+  }
+  100% {
+    transform: translate3d(-10px, -48vh, 0);
+  }
+}
+
+@keyframes horrorEmberRiseB {
+  0% {
+    transform: translate3d(0, 16vh, 0);
+  }
+  50% {
+    transform: translate3d(-16px, -16vh, 0);
+  }
+  100% {
+    transform: translate3d(12px, -50vh, 0);
+  }
+}
+
+.horror-ember-dust-a,
+.horror-ember-dust-b {
+  position: fixed;
+  inset: -15% 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.horror-ember-dust-a {
+  opacity: 0.58;
+  background-image:
+    radial-gradient(2px 2px at 14% 24%, rgba(255, 42, 54, 0.85) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 38% 68%, rgba(241, 235, 221, 0.42) 50%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 66% 42%, rgba(255, 42, 54, 0.78) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 84% 78%, rgba(241, 235, 221, 0.36) 50%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 26% 88%, rgba(196, 18, 28, 0.82) 50%, transparent 100%);
+  background-size: 380px 380px, 320px 320px, 420px 420px, 340px 340px, 460px 460px;
+  animation: horrorEmberRiseA 28s linear infinite;
+}
+
+.horror-ember-dust-b {
+  opacity: 0.44;
+  background-image:
+    radial-gradient(1.6px 1.6px at 22% 52%, rgba(241, 235, 221, 0.36) 50%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 54% 18%, rgba(255, 42, 54, 0.72) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 78% 60%, rgba(196, 18, 28, 0.76) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 92% 30%, rgba(241, 235, 221, 0.32) 50%, transparent 100%);
+  background-size: 340px 340px, 480px 480px, 390px 390px, 310px 310px;
+  animation: horrorEmberRiseB 38s linear infinite;
+}
+
+/* Custom sleek dark crimson scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030304;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(196, 18, 28, 0.5);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 42, 54, 0.9);
+}
+
+/* Lenis recommended CSS */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Slow Infinite Hero Marquee */
+@keyframes orionMarquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.orion-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: orionMarquee 38s linear infinite;
+  will-change: transform;
+}
+
+.orion-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Hero Rising 3D Skull Entrance & Holographic Overlays */
+@keyframes heroSkullRise {
+  0% {
+    transform: translate3d(0, 60%, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+    opacity: 1;
+  }
+}
+
+.hero-skull-rise {
+  animation: heroSkullRise 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes horrorClawSway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(4px, -6px, 0) rotate(1.5deg);
+  }
+}
+
+.horror-claw-sway-a {
+  animation: horrorClawSway 9s ease-in-out infinite;
+}
+
+.horror-claw-sway-b {
+  animation: horrorClawSway 11s ease-in-out infinite reverse;
+}
+
+.hero-skull-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 42, 54, 0.095) 0px,
+    rgba(255, 42, 54, 0.095) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  mask-image: radial-gradient(
+    ellipse 54% 70% at 50% 66%,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.45) 56%,
+    transparent 86%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 54% 70% at 50% 66%,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.45) 56%,
+    transparent 86%
+  );
+}
+
+.hero-skull-chromatic {
+  background:
+    radial-gradient(
+      circle at 48.5% 66%,
+      rgba(255, 42, 54, 0.22) 0%,
+      rgba(196, 18, 28, 0.1) 34%,
+      transparent 62%
+    ),
+    radial-gradient(
+      circle at 51.5% 64%,
+      rgba(182, 214, 255, 0.11) 0%,
+      rgba(182, 214, 255, 0.04) 28%,
+      transparent 56%
+    );
+}
+
+/* CRT Scanlines & Dive Flood Overlays */
+.hero-crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(3, 3, 4, 0.45) 0px,
+    rgba(3, 3, 4, 0.45) 1px,
+    rgba(255, 42, 54, 0.1) 1px,
+    rgba(255, 42, 54, 0.1) 3px
+  );
+}
+
+.horror-slash-segment {
+  transform: skewX(-18deg);
+}
+
+/* Footer Graveyard Strip Animations */
+@keyframes horrorFlameFlicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.92;
+  }
+  25% {
+    transform: scaleY(1.08) scaleX(0.95);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleY(0.9) scaleX(1.04);
+    opacity: 0.8;
+  }
+  75% {
+    transform: scaleY(1.05) scaleX(0.97);
+    opacity: 0.98;
+  }
+}
+
+.horror-flame-flicker {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: horrorFlameFlicker 1.9s ease-in-out infinite;
+}
+
+@keyframes horrorCrowShift {
+  0%,
+  72%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  80% {
+    transform: translate3d(2px, -2px, 0) rotate(-2.5deg);
+  }
+  88% {
+    transform: translate3d(-1px, 0, 0) rotate(1.5deg);
+  }
+}
+
+.horror-crow-shift {
+  transform-origin: bottom center;
+  animation: horrorCrowShift 8.5s ease-in-out infinite;
+}
+
+@keyframes horrorStripFogDrift {
+  0% {
+    transform: translate3d(-3%, 0, 0);
+  }
+  50% {
+    transform: translate3d(3%, -4px, 0);
+  }
+  100% {
+    transform: translate3d(-3%, 0, 0);
+  }
+}
+
+.horror-strip-fog {
+  animation: horrorStripFogDrift 16s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Scroll Reveals, Word Stagger & Horror Heading Flicker
+   ========================================================================== */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  will-change: transform, opacity;
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--reveal-index, 0) * var(--reveal-stagger-ms, 80ms));
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+.horror-reveal-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  will-change: transform, opacity;
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--word-index, 0) * 80ms);
+}
+
+.horror-reveal-word.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* Faint crimson flicker every ~10s (opacity pulse only) */
+@keyframes horrorHeadingFlicker {
+  0%,
+  89%,
+  100% {
+    opacity: 1;
+  }
+  90.5% {
+    opacity: 0.7;
+  }
+  92% {
+    opacity: 0.98;
+  }
+  93.8% {
+    opacity: 0.74;
+  }
+  95.5% {
+    opacity: 1;
+  }
+}
+
+.horror-heading-flicker {
+  animation: horrorHeadingFlicker 10s linear infinite;
+}
+
+/* Founder card drifting fog behind border frame */
+@keyframes founderFogDrift {
+  0% {
+    transform: translate3d(-3%, 2%, 0) scale(1);
+    opacity: 0.76;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(-3%, 2%, 0) scale(1);
+    opacity: 0.76;
+  }
+}
+
+.founder-fog-drift {
+  animation: founderFogDrift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.founder-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 42, 54, 0.085) 0px,
+    rgba(255, 42, 54, 0.085) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  opacity: 0.16;
+}
+
+/* Disable heading flicker & parallax motion on touch devices */
+@media (pointer: coarse) {
+  .horror-heading-flicker {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+html[data-touch="true"] .horror-heading-flicker {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orion-marquee-track,
+  .horror-fog-layer-a,
+  .horror-fog-layer-b,
+  .horror-page-flicker,
+  .horror-ember-dust-a,
+  .horror-ember-dust-b,
+  .hero-skull-rise,
+  .horror-heading-flicker,
+  .founder-fog-drift,
+  .horror-flame-flicker,
+  .horror-crow-shift,
+  .horror-strip-fog,
+  .horror-claw-sway-a,
+  .horror-claw-sway-b {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .horror-page-flicker,
+  .horror-ember-dust-a,
+  .horror-ember-dust-b {
+    display: none !important;
+  }
+
+  .orion-glass-card:hover,
+  .orion-card-lift:hover {
+    animation: none !important;
+  }
+
+  [data-reveal],
+  .horror-reveal-word {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .animate-pulse,
+  .animate-ping,
+  .animate-bounce {
+    animation: none !important;
+  }
+}
