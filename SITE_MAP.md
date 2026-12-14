@@ -1,0 +1,1976 @@
+# ORION IT SOLUTIONS site map
+
+Preserve existing copy, numbers, link destinations, assets and interactive states. The source links document the conditions and interpolations that assemble the exact content below.
+
+## Entry, routes and fonts
+
+- index.html loads src/main.tsx, which mounts React App.tsx. src/lib/router.tsx handles / and /ai-voice-agents-for-business, normalizes trailing slashes, and resolves other paths to /. App.tsx synchronizes pending hashes with smooth scrolling. The dedicated route has its own generated static SEO HTML and Vercel rewrite before the SPA catchall.
+- Google Fonts in index.html supplies Anton and Oswald for display, Inter for body, JetBrains Mono for labels. src/index.css and src/styles/theme.css set font stacks.
+- The official logo is public/images/orion-logo.svg, rendered by OrionLogo and used in the loader, chat and metadata. public/images contains WebP primary imagery and PNG/JPG fallbacks for projects, demos, founder, certificate and artwork. public/assets/aistudio contains legacy PNGs, a pricing PDF and the credential PDF. Public discovery and hosting files are robots.txt, sitemap.xml, llms.txt and _redirects.
+
+## Homepage in render order
+
+| ID | Exact nav label | Component | Data source |
+| --- | --- | --- | --- |
+| home | HOME | [HomeSection.tsx](src/sections/HomeSection.tsx) | Inline hero, stats, offerings, MARQUEE_ITEMS and CredentialsMarquee |
+| about | ABOUT | [AboutSection.tsx](src/sections/AboutSection.tsx) | Inline company copy, metrics and CLIENT_SECTORS |
+| services | SERVICES | [ServicesSection.tsx](src/sections/ServicesSection.tsx) | SERVICES_DATA and STICKY_SPLIT_PANELS |
+| founder | FOUNDER | [FounderSection.tsx](src/sections/FounderSection.tsx) | Inline biography, FOUNDER_SKILLS and SOCIAL_LINKS |
+| projects | PROJECTS | [ProjectsSection.tsx](src/sections/ProjectsSection.tsx) | src/data/projects.ts and ProjectPosterCarousel |
+| ai | AI AUTOMATION | [AiSection.tsx](src/sections/AiSection.tsx) | src/data/automations.ts, inline diagram and CTAs |
+| process | — | [ProcessSpecialtyFaqSection.tsx](src/sections/ProcessSpecialtyFaqSection.tsx) | PROCESS_STEPS |
+| No ID (specialty) | — | [ProcessSpecialtyFaqSection.tsx](src/sections/ProcessSpecialtyFaqSection.tsx) | SPECIALTY_FEATURES and inline copy |
+| faq | — | [ProcessSpecialtyFaqSection.tsx](src/sections/ProcessSpecialtyFaqSection.tsx) | FAQ_ITEMS |
+| certifications | CREDENTIALS | [CertificationsSection.tsx](src/sections/CertificationsSection.tsx) | src/data/certifications.ts and inline credential actions |
+| pricing | PRICING | [PricingSection.tsx](src/sections/PricingSection.tsx) | PRICING_TIERS in PKR/AED, MONTHLY_CARE_PLANS, WORK_STEPS and terms |
+| contact | CONTACT | [ContactSection.tsx](src/sections/ContactSection.tsx) | Inline form, booking payload, contact links and location |
+| No ID (footer) | — | [Footer.tsx](src/components/Footer.tsx) | Inline links and studio copy, NAV_ITEMS and ContactSection appointment URL |
+
+## AI voice agents route
+
+Exact site navigation label **AI VOICE AGENTS FOR BUSINESS**. Subsections have no individual site navigation labels. Component is [AiVoiceAgentsPage.tsx](src/pages/AiVoiceAgentsPage.tsx) unless otherwise specified.
+
+| ID | Data source |
+| --- | --- |
+| voice-hero | Inline hero, claims, stats and booking links |
+| introduction | Inline agent explanation and receptionist comparisons |
+| benefits | BENEFITS |
+| features | CORE_FEATURES |
+| industries | INDUSTRIES |
+| live-demos | src/data/voiceAgents.ts and inline demo actions |
+| integrations | INTEGRATIONS and inline routing diagram |
+| implementation | IMPLEMENTATION_STEPS |
+| pricing | Shared PricingSection.tsx and its pricing data |
+| case-studies | CASE_STUDY_DOMAINS selects from src/data/projects.ts |
+| faq | VOICE_AGENT_FAQS |
+| final-cta | Inline booking, email and homepage contact actions |
+
+## Shared components and integrations
+
+- Navbar and Footer share NAV_ITEMS. LoadingScreen, OrionLogo, SectionHeading, PillButton, GlassCard, ScrambleText, SafeImage, CredentialsMarquee and ProjectPosterCarousel supply shared controls and content states. SmoothScrollProvider, ScrollProgressBar, CustomCursor and the horror components supply scroll behavior and decoration. ErrorBoundary and SvgPropBoundary isolate selected failures.
+- HeroSkullBackdrop and ServicesSkullSlot share a plain Three.js runtime, using skullProcedural.ts and surfaceNets.ts for geometry and HeroSkullFallback.tsx for unsupported WebGL and context loss. Viewport and tab visibility gate rendering. webglCoordinator.ts manages contention with the existing React Three Fiber starfield.
+- AiAssistantDock holds VoiceAgentButton and the lazy ChatDrawer. useVoiceAgent handles the Vapi browser session. aiConfig provides optional public settings and defaults. ChatMessage and TypingIndicator render useChat state, and chatApi posts to an optional Make webhook or provides contextual demo replies. The panel and drawer are mutually exclusive. WhatsAppButton uses ContactSection’s existing appointment URL.
+- Existing contact destinations include +92 316 4338095, muhammadmayerchishty@gmail.com, Instagram mayeroutreach_1, LinkedIn muhammad-mayer-chishty-8b269341a, and muhammad-mayer-portfolio.vercel.app.
+
+## Risks from source inspection
+
+- The optional /models/skull.glb is absent. It can produce a 404 or an SPA response before the procedural fallback. Room JPEGs are intentionally absent for this phase.
+- The voice panel is offset from the viewport right edge and can exceed the available width or height on narrow or short screens. Chat and mobile navigation overlay the fixed widgets at higher layers. The AI dock and WhatsApp use different safe-area positioning. These are source findings; browser clipping, overlap and console output were outside this source audit.
+- The optional lazy starfield and AI dock lack local error boundaries at their App.tsx mount points. Vapi failures and demo-mode chat can log diagnostics. The existing starfield requires React Three Fiber. Keep the new walkthrough on plain Three.js.
+
+## Content inventory
+
+Verbatim source literals and visible JSX copy are grouped by their owning source. Consult the linked source for conditional and interpolated display values.
+
+### [HomeSection.tsx](src/sections/HomeSection.tsx)
+
+- import('../three/HeroSkullBackdrop')); try
+- ../three/HeroSkullBackdrop
+- https://wa.me/923164338095?text=Hello%20ORION%20IT%20SOLUTIONS%2C%20I%20would%20like%20to%20discuss%20a%20project
+- WEB DESIGN
+- UI/UX
+- BRAND IDENTITY
+- AI AUTOMATION
+- AI VOICE AGENTS
+- ARCHITECTURE & INTERIOR WEBSITES
+- -40px
+- duration = 1800
+- top top
+- bottom bottom
+- translate3d(${(-splitPhase * 22).toFixed(2)}vw, 0, 0)
+- translate3d(${(splitPhase * 22).toFixed(2)}vw, 0, 0)
+- 0.26 && p
+- translate3d(${(Math.sin(p * 52) * 14).toFixed(1)}px, 0, 0)
+- 0
+- noopener noreferrer
+- relative ${enableDesktopDive ? 'min-h-[200vh]' : 'min-h-screen'}
+- ${ enableDesktopDive ? 'sticky top-0 h-screen' : 'min-h-screen' } flex flex-col justify-between pt-[92px] sm:pt-[112px] lg:pt-[108px] pb-5 overflow-hidden
+- duration: 0.55
+- AVAILABLE FOR FREELANCE & REMOTE PROJECTS
+- ORION IT Solutions - AI Voice Agents & 3D Web Development
+- clamp(2.35rem, 5.1vw, 5.0rem)
+- WHERE BRANDS
+- BECOME STARS.
+- duration: 0.65
+- ORION IT SOLUTIONS crafts premium websites, brand identities and AI-powered enquiry experiences, especially for architecture and interior design firms.
+- EXPLORE WORK
+- LET'S CONNECT
+- duration: 0.7
+- AI-POWERED ENQUIRY EXPERIENCE
+- LAUNCHING ENQUIRY...
+- TALK TO ORION AI
+- ORION AI
+- target={50
+- PROJECTS DONE
+- target={100
+- SATISFACTION
+- target={5
+- YEARS EXP.
+- duration: 0.9
+- /images/orion-logo.svg
+- ORION IT SOLUTIONS 3D Emblem
+- duration: 1.8
+- easeInOut
+- SCROLL TO ENTER
+- 31.5204° N, 74.3587° E · LAHORE
+
+### [AboutSection.tsx](src/sections/AboutSection.tsx)
+
+- 1
+- (prefers-reduced-motion: reduce)
+- perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(0)
+- 0
+- opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.32s ease
+- -40px
+- duration = 1700
+- -50px
+- CONSTELLATION ALIGNMENT
+- ALNITAK · ALNILAM · MINTAKA
+- 168
+- 68
+- http://www.w3.org/2000/svg
+- Three Orion belt stars lighting up in sequence
+- 26
+- 52
+- 142
+- 16
+- userSpaceOnUse
+- 0%
+- 0.6
+- 50%
+- 0.95
+- 100%
+- 0.75
+- 0.85
+- 1.75
+- duration: 0.9
+- duration: 0.5
+- 26px 52px
+- 5.5
+- 2.2
+- duration: 0.55
+- 84px 34px
+- 84
+- 34
+- 22
+- 7
+- 2.8
+- 142px 16px
+- Architecture Firms
+- Interior Designers
+- Restaurants & Cafes
+- Skincare & Lifestyle Brands
+- Clinics & Centers
+- Startups
+- 01 / THE COMPANY
+- DESIGN THAT FEELS
+- LIKE THE FUTURE.
+- WHO WE ARE
+- ORION IT SOLUTIONS is a founder-led digital solutions brand delivering premium digital experiences for businesses, with a special focus on architecture and interior design firms. We combine modern web design, brand identity and AI automation to help brands stand out online.
+- “Every brand has a star inside it. We design the sky around it.”
+- OUR MISSION
+- To help businesses shine by marrying Apple-level design aesthetics with autonomous AI systems.
+- AESTHETIC FOCUS
+- Apple & Linear Luxury
+- AI OBJECTIVE
+- Zero-Touch Enquiry Handling
+- WHY ORION?
+- Orion is the constellation everyone can find in the night sky. Three belt stars in a line, simple, unmistakable, guiding. That is how we design: clear, confident, memorable.
+- /images/orion-constellation-monolith.webp
+- /images/orion-constellation-monolith.png
+- ORION 3D Constellation Sculptural Monolith in Gallery Space
+- THE ORION ETHOS
+- 3D MONOLITH
+- CORE PILLARS
+- STUDIO BENCHMARKS
+- target={5
+- YEARS DESIGN MASTERY
+- target={50
+- PROJECTS DELIVERED
+- target={100
+- CLIENT SATISFACTION
+- target={24
+- /7
+- AI ENQUIRY HANDLING
+- WHO WE WORK WITH
+- Specialized digital partnerships tailored for design-forward industries
+
+### [ServicesSection.tsx](src/sections/ServicesSection.tsx)
+
+- SPECIALITY
+- FLAGSHIP
+- 01
+- Premium Website Design & Development
+- Fast, responsive, conversion-focused websites built with modern tech.
+- Custom React, TypeScript & WebGL frontends
+- Sub-second page loads & mobile-first responsiveness
+- SEO-ready architecture built to convert visitors
+- 02
+- UI/UX Design
+- Interfaces and user journeys designed to feel effortless and look unforgettable.
+- Interactive Figma prototypes & design systems
+- Intuitive user flows & conversion-led wireframes
+- Micro-interactions and tactile motion choreography
+- 03
+- Graphic Design & Brand Identity
+- Logos, visual systems and brand presentations that make you instantly recognisable.
+- Distinctive brand marks & typographic hierarchies
+- Comprehensive visual identity guidelines
+- Executive pitch decks & company profile systems
+- 04
+- Social Media & Marketing Design
+- Scroll-stopping creatives, campaigns and promotional material.
+- Cohesive social grid systems & story templates
+- High-impact ad creatives for paid campaigns
+- Launch assets tailored for brand engagement
+- 05
+- Architecture & Interior Design Firm Websites
+- Cinematic project showcases made for architects and interior designers.
+- Full-bleed spatial galleries & blueprint viewers
+- Editorial case studies organized by typology & scale
+- Tailored consultation & private brief capture flows
+- 06
+- Digital Portfolios & Interactive Showcases
+- Immersive portfolios that present your best work like a gallery.
+- 3D WebGL & smooth-scroll narrative showcases
+- Curated media filtering & high-resolution lookbooks
+- Memorable personal & studio flagship sites
+- 07
+- AI Automation & Workflow Solutions
+- Automations that capture leads, route enquiries and save hours every week.
+- Automated WhatsApp, email & CRM lead routing
+- Instant client onboarding & proposal pipelines
+- Custom multi-step business workflow integrations
+- 08
+- AI Voice Agents & AI-Powered Enquiry Experiences
+- Voice receptionists that answer, qualify and book clients around the clock.
+- 24/7 natural-sounding AI voice receptionists
+- Automated project budget & timeline qualification
+- Direct calendar appointment booking synchronization
+- WHAT WE DO
+- WEB DESIGN
+- VIEW PACKAGE
+- VOICE AI
+- /ai-voice-agents-for-business
+- EXPLORE VOICE AI
+- AUTOMATION
+- SEE WORKFLOWS
+- BRANDING
+- VIEW WORK
+- Step ${activeIndex + 1} of 4
+- Service 0${idx + 1}
+- top top
+- +=240%
+- 1 for (let i = 1; i
+- translate3d(${((1 - eased) * 105).toFixed(2)}%, 0, 0)
+- SWIPE PANELS →
+- h3
+- WHAT WE DO · 0
+- translate3d(0%, 0, 0)
+- translate3d(105%, 0, 0)
+- = idx ? `panel-$
+- panel-${idx}-${activePanel === idx}
+- SCROLL TO ADVANCE STAGE
+- 1
+- perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(0)
+- 0
+- opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.32s ease
+- orion-service-card orion-glass-card group p-7 flex flex-col justify-between ${ isHighlighted ? highlightBorderClasses : '' }
+- duration: 0.28
+- SHOW LESS
+- LEARN MORE
+- FULL PAGE
+- View package
+- 02 / SERVICES
+- WHAT WE
+- CREATE.
+- From first impression to automated enquiry, everything your brand needs in one studio.
+- APPLE-INSPIRED PRECISION
+- 3D Interactive Digital Architectures
+- We engineer glassmorphic spatial interfaces with WebGL, smooth GPU acceleration, and micro-interactions calibrated to the millisecond. Every layout is calibrated for luxury brand presentation.
+- Three.js & WebGL
+- GSAP Motion Curves
+- Adaptive 60fps Tier
+- /images/glass-device-showcase.webp
+- /images/glass-device-showcase.png
+- Apple-level Frosted Glass 3D Device Interfaces Floating in Dark Space
+- TAILORED DIGITAL STRATEGY
+- Not sure what you need?
+- Let's map out the exact website, brand system, or AI automation workflow for your firm.
+- BOOK A FREE CONSULTATION
+
+### [FounderSection.tsx](src/sections/FounderSection.tsx)
+
+- Web Development
+- UI/UX Design
+- Graphic Design
+- Brand Identity
+- AI Automation
+- AI Voice Agents
+- Digital Portfolios
+- Client Acquisition
+- Portfolio
+- https://muhammad-mayer-portfolio.vercel.app/
+- LinkedIn
+- https://www.linkedin.com/in/muhammad-mayer-chishty-8b269341a/
+- Instagram
+- https://www.instagram.com/mayeroutreach_1
+- Email
+- mailto:muhammadmayerchishty@gmail.com
+- (prefers-reduced-motion: reduce)
+- perspective(1200px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(0)
+- scale(1.06) translate3d(${(normX * -10).toFixed(1)}px, ${(normY * -10).toFixed(1)}px, 0)
+- scale(1.06) translate3d(0px, 0px, 0)
+- 03 / THE FOUNDER
+- MEET THE MIND
+- BEHIND ORION.
+- I am Muhammad Mayer Chishty, a Web Developer, Graphic Designer, UI/UX Designer and AI Automation Specialist based in Lahore, Pakistan. I founded ORION IT SOLUTIONS to deliver premium digital experiences that help businesses strengthen their online presence, with a special focus on architecture and interior design firms.
+- LAW STUDENT x DESIGNER x DEVELOPER
+- “Legal training teaches you to scrutinise every clause. I apply that same precision to every line of code, UI layout and automation logic.”
+- CORE DISCIPLINES & SPECIALISATIONS
+- -30px
+- duration: 0.45
+- https://wa.me/923164338095?text=Hello%20ORION%20IT%20SOLUTIONS%2C%20I%20would%20like%20to%20book%20an%20appointment.
+- noopener noreferrer
+- BOOK AN APPOINTMENT
+- Available for freelance and remote projects.
+- blur(34px)
+- blur(28px)
+- duration: 36
+- 0%
+- 100%
+- 0.45
+- 50%
+- 0.16
+- 0.3
+- 230
+- 270
+- 215
+- 250
+- 1
+- 6 10
+- 9
+- 0.35
+- 4
+- 1.5
+- 12
+- 0.4
+- 5
+- 2
+- transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)
+- /images/founder.webp
+- /images/founder.jpg
+- Muhammad Mayer Chishty — Founder & Creative Director of ORION IT SOLUTIONS
+- transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)
+- MMC
+- MUHAMMAD MAYER CHISHTY
+- Muhammad Mayer Chishty
+- FOUNDER & CREATIVE DIRECTOR
+- Visit Muhammad Mayer Chishty Portfolio
+
+### [ProjectsSection.tsx](src/sections/ProjectsSection.tsx)
+
+- ${project.name} Live Website Preview
+- duration: 0.28
+- PREVIEW
+- noopener noreferrer
+- VISIT LIVE SITE
+- CASE STUDY
+- 04 / PROJECTS
+- SELECTED
+- WORK.
+- Real brands. Real experiences. Built end to end.
+- · CLICK ANY ROW TO INSPECT
+- NO.
+- PROJECT
+- TYPE
+- STACK / TOOLS
+- LINK
+- ·
+- VISIT
+- VISIT LIVE
+- https://muhammad-mayer-portfolio.vercel.app/
+- VIEW FULL PORTFOLIO
+- duration: 0.25
+- duration: 0.32
+- CASE STUDY ·
+- Close Case Study Modal
+- THE CHALLENGE
+- ORION ARCHITECTURE & SOLUTION
+- KEY DELIVERABLES
+
+### [AiSection.tsx](src/sections/AiSection.tsx)
+
+- (prefers-reduced-motion: reduce)
+- = fullText.length)
+- LIVE LEAD PAYLOAD
+- SAMPLE DATA
+- WEBHOOK STATUS: 200 OK
+- ROUTED TO WHATSAPP & GMAIL
+- void; onOpenGuide: (e: React.MouseEvent
+- duration: 0.28
+- w-full h-full ${ workflow.kind === 'pipeline' ? 'object-cover' : 'object-cover object-top' }
+- TRIGGER:
+- TALK TO HAZEL LIVE
+- noopener noreferrer
+- OPEN LIVE DEMO
+- /ai-voice-agents-for-business
+- AI VOICE AGENTS GUIDE
+- n.id === hoveredNodeId) || null; const handleBookDemo = (e: React.MouseEvent
+- button[aria-label="Talk to Hazel, our AI receptionist"]
+- 05 / FLAGSHIP AI
+- AUTOMATION THAT
+- NEVER SLEEPS.
+- An AI voice receptionist answers every enquiry, captures the details and notifies you instantly on WhatsApp and Email.
+- ACTIVE SCENARIO · AI VOICE RECEPTIONIST TO WHATSAPP & GMAIL
+- HOVER ANY NODE TO INSPECT STEP
+- Make.com AI automation scenario diagram: Call Received to Parse JSON to Router splitting into WhatsApp and Email
+- 24
+- userSpaceOnUse
+- 2
+- 1
+- 95
+- 170
+- 285
+- 0%
+- 100%
+- 475
+- 695
+- 92
+- 248
+- -50%
+- 200%
+- 4
+- SourceGraphic
+- 0
+- 820
+- 340
+- 3
+- 6 8
+- 0.65
+- 5.5
+- url(#pulseGlow)
+- duration: 1.8
+- 0.75
+- easeInOut
+- -18
+- -10
+- 36
+- 20
+- 10
+- 3.5
+- 9
+- JetBrains Mono, monospace
+- 600
+- 1ST
+- 2ND
+- translate(${node.x}, ${node.y})
+- all 0.25s ease
+- all 0.25s cubic-bezier(0.16, 1, 0.3, 1)
+- 0.22
+- 6
+- 17
+- 700
+- { }
+- 2.2
+- 5 -8 9 -7 8 -3
+- 5 8 9 7 8 3
+- -7
+- 14
+- 2.5
+- 1.5
+- 8.5
+- 54
+- 11
+- 0.08em
+- 70
+- Inter, sans-serif
+- duration: 0.18
+- NODE
+- Hover or tap any node above to inspect how voice calls are parsed and routed in real time.
+- /images/ai-voice-neural-sphere.webp
+- /images/ai-voice-neural-sphere.png
+- Hazel 3D Neural Audio Core
+- Autonomous AI Neural Voice Sphere 3D Visual
+- HAZEL 3D NEURAL AUDIO CORE
+- STREAMING LATENCY: &lt; 380MS
+- VAPI DUAL-SPEECH ACTIVE
+- PRODUCTION SCENARIO PROOF
+- BUILT WITH MAKE.COM
+- eu2.make.com/orion-ai-voice-pipeline
+- /images/automation-make.webp
+- /images/automation-make.png
+- Built with Make.com — ORION AI Voice Receptionist Scenario
+- Built with Make.com · ElevenLabs + WhatsApp + Gmail
+- VERIFIED WORKFLOW ARCHITECTURE
+- hover to zoom
+- CUSTOM DIGITAL ASSISTANTS & PIPELINES
+- Automation &
+- Workflows.
+- Trained on domain intelligence, custom conversational scripts, and real-time CRM appointment scheduling.
+- AI VOICE AGENTS FOR BUSINESS GUIDE
+- NO.
+- WORKFLOW
+- TRIGGER
+- TOOLS
+- OUTCOME
+- 2 && (
+- ZERO-TOUCH LEAD CAPTURE
+- WANT THIS FOR YOUR BUSINESS?
+- Deploy a 24/7 AI voice receptionist that qualifies callers and sends instant WhatsApp & Email summaries.
+- EXPLORE AI VOICE AGENTS
+- BOOK AN AI DEMO
+
+### [ProcessSpecialtyFaqSection.tsx](src/sections/ProcessSpecialtyFaqSection.tsx)
+
+- 01
+- Discover
+- We learn your brand, audience and goals.
+- 02
+- Design
+- UI/UX, brand look and interactive prototypes.
+- 03
+- Develop
+- Fast, responsive build with 3D and motion.
+- 04
+- Launch & Automate
+- Go live with AI enquiry handling and support.
+- Immersive Project Showcases
+- Full-screen spatial galleries engineered to honour architectural photography and material detail.
+- Interactive Digital Portfolios
+- Smooth-scroll monographs and filterable typologies that elevate your studio presentation.
+- AI-Powered Enquiry Experience
+- Instant 24/7 voice and WhatsApp consultation capture so no high-value client brief is missed.
+- What does ORION IT SOLUTIONS do?
+- ORION IT SOLUTIONS is a founder-led digital studio in Lahore, Pakistan crafting premium websites, UI/UX interfaces, brand identities, digital portfolios, and AI-powered automation & voice enquiry systems for modern businesses.
+- Do you work with clients outside Lahore or Pakistan?
+- Yes, available for freelance and remote projects. We collaborate seamlessly with clients and studios globally through structured digital workflows and direct communication.
+- Can you build a website for my architecture or interior design firm?
+- Yes — architecture and interior design websites are one of our core specialities. We design cinematic project showcases, interactive digital portfolios, and tailored enquiry flows that reflect the spatial quality of your firm.
+- What is an AI voice agent and how can it help my business?
+- An AI voice agent is a 24/7 virtual receptionist that answers incoming phone calls naturally, captures caller details and project requirements, and routes structured lead summaries directly to your WhatsApp and Email.
+- How long does a website take?
+- Typically 1 to 3 weeks depending on scope, number of custom pages, 3D/interactive features, and AI automation integrations.
+- How do I book an appointment?
+- Click Book Appointment to chat on WhatsApp, or use the quick booking form in the Contact section below to send your project details directly to our WhatsApp.
+- (prefers-reduced-motion: reduce)
+- 100%
+- top 78%
+- bottom 42%
+- ${(pct * 100).toFixed(1)}%
+- 06 / PROCESS
+- FROM IDEA TO
+- ORBIT.
+- 22
+- #E02530
+- #A8A398
+- 1.8
+- STEP
+- ARCHITECTURE & INTERIOR SPECIALITY
+- BUILT FOR ARCHITECTS &
+- INTERIOR DESIGNERS.
+- Your projects deserve more than a static gallery grid. We build cinematic project showcases, interactive spatial portfolios, and AI-powered enquiry experiences that turn visitors into high-value clients.
+- https://arc-studio-websitem-ndkv.vercel.app/
+- noopener noreferrer
+- SEE ARC STUDIO DEMO
+- /images/architecture-spatial-showcase.webp
+- /images/architecture-spatial-showcase.png
+- Spatial Architecture Luxury Pavilion 3D Showcase
+- CASE PREVIEW
+- ARC STUDIO · SPATIAL MONOGRAPH
+- 3D WEBP
+- FREQUENTLY ASKED QUESTIONS
+- CLEAR
+- ANSWERS.
+- Everything you need to know about working with ORION IT SOLUTIONS.
+- duration: 0.28
+
+### [CertificationsSection.tsx](src/sections/CertificationsSection.tsx)
+
+- duration: 0.28
+- Enter
+- Enlarge ${cert.title} certificate preview
+- CLICK TO ENLARGE CERTIFICATE
+- CREDENTIAL RECIPIENT
+- CORE COMPETENCIES ACCREDITED
+- INSPECT FULLSCREEN
+- noopener noreferrer
+- OFFICIAL PDF
+- DOWNLOAD
+- Escape
+- 07 / CREDENTIALS & AUTHORITY
+- CERTIFIED
+- EXCELLENCE.
+- Government-backed artificial intelligence and prompt engineering credentials aligning with international enterprise standards.
+- · CLICK TO INSPECT
+- NO.
+- CERTIFICATION
+- ISSUER
+- CREDENTIAL
+- ${cert.title} thumbnail
+- VIEW
+- PDF
+- VIEW CERTIFICATE
+- ${modalCert.title} Certificate Inspection
+- IMAGE
+- PDF VIEW
+- OPEN IN NEW TAB
+- Close certificate inspection modal
+- CLOSE
+- ${modalCert.title} Certificate Full View
+- OPEN CERTIFICATE PDF
+- ${modalCert.title} PDF Document
+- Inline PDF preview is unavailable in this browser. Open the official certificate in a new tab or switch to Image preview above.
+
+### [PricingSection.tsx](src/sections/PricingSection.tsx)
+
+- 01
+- ORION Digital Presence
+- Foundation Website & Visual Identity
+- PKR 55,000
+- AED 1,500
+- Up to 5 custom-designed pages
+- Mobile-responsive website
+- Services and portfolio showcase
+- Contact form & WhatsApp integration
+- Basic on-page SEO architecture
+- Deployment and handover
+- 02
+- ORION Intelligent Reception
+- 24/7 AI Customer Assistant
+- PKR 95,000
+- AED 2,500
+- AI inquiry assistant (website or voice, as scoped)
+- Business FAQs knowledge training
+- Lead information collection
+- Inquiry notifications & dispatch
+- One agreed integration
+- Testing and handover
+- 03
+- ORION Business Automation
+- Streamlined Lead & Booking Pipelines
+- PKR 125,000
+- AED 3,000
+- Full CRM setup & configuration
+- Lead capture workflow
+- Automated client notifications
+- Automated follow-up workflow
+- One booking or calendar integration
+- Basic analytics reporting
+- 04
+- ORION Complete Business System
+- End-to-End Enterprise Growth Engine
+- PKR 225,000
+- AED 5,000
+- Premium custom website experience
+- Autonomous AI inquiry assistant
+- Comprehensive lead qualification
+- Full CRM pipeline integration
+- Consultation booking workflow
+- Automated multi-step follow-ups
+- Deployment, handover & team training
+- Website Care
+- PKR 5,000 / mo
+- AED 150 / mo
+- Updates, uptime monitoring, security & minor improvements
+- AI System Care
+- PKR 12,000 / mo
+- AED 350 / mo
+- Prompt tuning, model optimization, intent tweaks & logs
+- Automation Care
+- PKR 15,000 / mo
+- AED 450 / mo
+- Webhook maintenance, CRM sync, error handling & alerts
+- Managed Business System
+- PKR 25,000 / mo
+- AED 700 / mo
+- Full-suite proactive support across web, AI & automations
+- 50% Advance
+- Work begins once scope is agreed and 50% advance is received.
+- Build & Review
+- We design and engineer to scope with structured revision rounds.
+- Final 50% & Handover
+- The remaining 50% is paid before production deployment & handover.
+- 08 / INVESTMENT & TIERS
+- PKR
+- AED
+- from-[#C4121C]/40 via-[#5C060B]/22 to-transparent
+- from-[#C4121C]/25 via-transparent to-transparent
+- SERVICE PACKAGES
+- & PRICING.
+- Four transparent packages built to grow with your business. Same high-standard inclusions apply across Pakistan and the UAE.
+- MARKET CURRENCY:
+- 🇵🇰 PKR (Pakistan)
+- 🇦🇪 AED (UAE)
+- TIER
+- ★ FLAGSHIP SYSTEM
+- ONE-TIME
+- One-time implementation
+- INCLUDED IN SCOPE
+- w-4 h-4 shrink-0 mt-0.5 ${styles.check}
+- https://wa.me/923164338095?text=Hello%20ORION%20IT%20SOLUTIONS%2C%20I%20am%20interested%20in%20the%20${encodeURIComponent(tier.name)}%20package.
+- noopener noreferrer
+- SELECT PACKAGE
+- View package
+- Note:
+- AI usage, telephony, and monthly care plans are charged separately.
+- Introductory launch pricing for both markets · Larger scopes quoted on request
+- POST-LAUNCH MAINTENANCE
+- Optional Monthly Care Plans
+- SUPPORT · MONITORING · CONTINUOUS IMPROVEMENTS
+- LET'S BUILD YOUR SYSTEM
+- clamp(2.5rem, 6vw, 4.5rem)
+- Grow Your
+- Brand.
+- Book a short discovery call with founder Muhammad Mayer Chishty. We discuss your exact project scope, timeline, and automation goals.
+- https://wa.me/923164338095?text=Hello%20ORION%20IT%20SOLUTIONS%2C%20I%20am%20ready%20to%20grow%20my%20brand.%20Let%27s%20discuss%20pricing%20and%20implementation.
+- 22
+- CHAT ON WHATSAPP (+92 316 4338095)
+- Typically replies in minutes · Direct founder communication
+
+### [ContactSection.tsx](src/sections/ContactSection.tsx)
+
+- https://wa.me/923164338095?text=Hello%20ORION%20IT%20SOLUTIONS%2C%20I%20would%20like%20to%20book%20an%20appointment.
+- Architecture Firm
+- Interior Design
+- Restaurant/Cafe
+- Brand/E-commerce
+- Other
+- Premium Website Design & Development
+- UI/UX Design
+- Graphic Design & Brand Identity
+- Social Media & Marketing Design
+- Architecture & Interior Design Firm Websites
+- Digital Portfolios & Interactive Showcases
+- AI Automation & Workflow Solutions
+- AI Voice Agents & AI-Powered Enquiry Experiences
+- noopener noreferrer
+- Please enter your name.
+- Please select a preferred appointment date.
+- Please enter a short message about your project.
+- Hello ORION IT SOLUTIONS, I would like to book an appointment.
+- Name: ${trimmedName}
+- Business Type: ${businessType}
+- Service Needed: ${serviceNeeded}
+- Preferred Date: ${preferredDate}
+- Message: ${trimmedMessage}
+- https://wa.me/923164338095?text=${encodeURIComponent(formattedText)}
+- 07 / CONTACT
+- LET'S BUILD
+- SOMETHING BRIGHT.
+- Tell us about your brand and we will reply on WhatsApp.
+- INSTANT DIRECT CHANNEL
+- 18
+- BOOK APPOINTMENT ON WHATSAPP
+- CUSTOM PROJECT BRIEF FORM
+- OPENS DIRECTLY IN WHATSAPP
+- APPOINTMENT BRIEF READY
+- Your formatted project brief has been opened in WhatsApp. Send the message there and Muhammad Mayer Chishty will reply shortly.
+- EDIT OR SEND ANOTHER BRIEF
+- YOUR NAME *
+- e.g. Tariq Mahmood
+- BUSINESS TYPE *
+- SERVICE NEEDED *
+- PREFERRED DATE *
+- SHORT MESSAGE *
+- Tell us about your project, goals, or timeline...
+- SEND BRIEF VIA WHATSAPP
+- SECONDARY OPTION · TALK TO ORION AI
+- OPENING WHATSAPP...
+- LAUNCH ORION AI
+- ORION AI
+- 20
+- WHATSAPP
+- +92 316 4338095
+- mailto:muhammadmayerchishty@gmail.com
+- EMAIL
+- muhammadmayerchishty@gmail.com
+- https://www.instagram.com/mayeroutreach_1
+- INSTAGRAM
+- @mayeroutreach_1
+- https://www.linkedin.com/in/muhammad-mayer-chishty-8b269341a/
+- LINKEDIN
+- Muhammad Mayer Chishty
+- https://muhammad-mayer-portfolio.vercel.app/
+- PORTFOLIO
+- muhammad-mayer-portfolio.vercel.app
+- LOCATION
+- Lahore, Pakistan
+- Available for freelance and remote projects.
+
+### [automations.ts](src/data/automations.ts)
+
+- 01
+- CALL RECEIVED
+- ElevenLabs Voice Agent
+- Conversational AI receptionist answers incoming calls 24/7, speaks naturally, and records the caller enquiry.
+- #B3121B
+- 02
+- PARSE JSON
+- Structured lead data
+- Extracts structured JSON fields: customer_name, contact_number, urgency_status, appointment_time, and transcript.
+- #E02530
+- 03
+- ROUTER
+- Smart routing
+- Make.com router splits the validated lead payload simultaneously into instant WhatsApp and Gmail alert branches.
+- #ECE6D8
+- 04
+- WHATSAPP
+- WhatsApp Business Cloud: Send a Message
+- Dispatches an instant formatted lead notification directly to WhatsApp Business Cloud.
+- 05
+- EMAIL
+- Gmail: Send an email
+- Sends a structured executive email summary and call transcript via Gmail.
+- 24/7 Voice Answering
+- Lead Qualification
+- Instant WhatsApp Alert
+- Email Summary
+- Appointment Capture
+- Zero-Touch Workflow
+- "customer_name": "Tariq Mahmood",
+- "contact_number": "+92 300 1234567",
+- "urgency_status": "HIGH_PRIORITY",
+- "appointment_time": "Tomorrow, 04:00 PM PKT",
+- "transcript": "I need a consultation for a business website.",
+- "source": "ElevenLabs"
+- AI Voice Receptionist to WhatsApp & Gmail
+- ACTIVE SCENARIO
+- ElevenLabs Voice Agent Call Received
+- ElevenLabs
+- Make.com
+- WhatsApp Business Cloud
+- Gmail
+- Structured JSON lead dispatch to WhatsApp & Gmail
+- An AI voice receptionist answers every enquiry, extracts structured JSON fields (customer_name, contact_number, urgency_status, appointment_time, transcript), and routes instant WhatsApp Business Cloud and Gmail alerts via Make.com.
+- BUILT WITH MAKE.COM
+- ● WEBHOOK 200 OK
+- /images/automation-make.webp
+- /images/automation-make.png
+- Built with Make.com — ORION AI Voice Receptionist Scenario
+- Hazel
+- CORE ASSISTANT
+- ORION Studio Ambassador Call
+- Vapi
+- Explains web & 3D packages and schedules discovery calls
+- The primary voice receptionist for ORION IT SOLUTIONS. Explains web design packages, 3D WebGL solutions, and schedules founder discovery calls.
+- INTERACTIVE ON-SITE
+- ● VOICE ACTIVE
+- /images/hazel-mascot-face.webp
+- /images/hazel-mascot-face.png
+- Hazel Core Voice Receptionist for ORION IT SOLUTIONS
+- Glow Theory
+- CLINIC SPECIALIST
+- Aesthetic Clinics & Medspas Enquiry
+- Specialized Medical AI
+- Qualifies patient skin concerns and books consultation slots
+- Specialized for aesthetic medicine. Answers treatment FAQs, qualifies patient skin concerns, and books consultation slots.
+- SPECIALIZED MEDICAL AI
+- ● LIVE ACTIVE
+- /images/agent-glow-theory.webp
+- /images/agent-glow-theory.png
+- Glow Theory AI Voice Agent for aesthetic clinics and medspas
+- Ivy
+- REAL ESTATE AGENT
+- Prime Luxury Real Estate Call
+- Three.js & WebGL
+- Qualifies buyer budgets and arranges private viewings
+- Trained on high-ticket property catalogs. Qualifies buyer budgets, provides area amenities breakdown, and arranges private viewings.
+- HIGH-NET-WORTH CONCIERGE
+- /images/agent-ivy.webp
+- /images/agent-ivy.png
+- Ivy AI Voice Agent for luxury real estate property inquiries
+- https://orion-ivy-realestate-3d.vercel.app/
+- Livi
+- DEVELOPER AGENT
+- Property Developers & Builders Inquiry
+- WhatsApp
+- Email
+- Explains masterplans and coordinates investor briefs
+- Specialized for large development projects. Explains masterplans, multi-unit availability, and coordinates investor briefs directly.
+- INVESTOR PIPELINE
+- /images/agent-livi.webp
+- /images/agent-livi.png
+- Livi AI Voice Agent for property developers and builders
+- https://livi-developers-sm8p.vercel.app/
+- 06
+- BakeBrief Phone Agent
+- PHONE AGENT
+- Bakery & Food Catering Phone Call
+- Collects cake themes, dates & sends WhatsApp summaries
+- Never misses an order during morning baking rushes. Collects custom cake themes, event dates, and sends instant WhatsApp summaries.
+- TELEPHONY & DISPATCH
+- /images/agent-bakebrief.webp
+- /images/agent-bakebrief.png
+- BakeBrief Phone Agent for bakery and catering order intake
+- 07
+- Riley
+- ENTERPRISE INTAKE
+- B2B & Corporate Intake Call
+- CRM
+- Scores lead readiness and routes tickets to CRM
+- Structured client qualification specialist. Asks targeted requirement questions, scores lead readiness, and routes tickets to CRM.
+- LEAD SCORING AI
+- /images/agent-riley.webp
+- /images/agent-riley.png
+- Riley AI Voice Agent for B2B and corporate lead qualification
+- 08
+- New Assistant
+- BESPOKE PERSONA
+- Tailored to Your Industry
+- API Integrations
+- Custom voice assistants built for your unique operations
+- We build custom voice assistants for your unique operations. Custom voice tone, custom system prompt, and deep API integrations.
+- MODULAR ARCHITECTURE
+- ● READY TO DEPLOY
+- /images/agent-new-assistant.webp
+- /images/agent-new-assistant.png
+- Nova Custom Voice Assistant tailored to bespoke business workflows
+
+### [certifications.ts](src/data/certifications.ts)
+
+- 01
+- One Million Prompters
+- Certificate of Completion
+- Dubai Centre for Artificial Intelligence
+- UAE GOVERNMENT INITIATIVE
+- MUHAMMAD MAYER CHISHTY
+- ISSUED & VERIFIED
+- VERIFIED CREDENTIAL
+- HIGH RESOLUTION · OFFICIAL PDF
+- Successfully completed the landmark initiative launched by His Highness Sheikh Hamdan bin Mohammed bin Rashid Al Maktoum, Crown Prince of Dubai. Focusing on developing high-tier skills in prompt engineering for advanced AI systems in alignment with the Dubai Universal Blueprint for Artificial Intelligence.
+- Successfully completed the landmark initiative launched by
+- His Highness Sheikh Hamdan bin Mohammed bin Rashid Al Maktoum
+- , Crown Prince of Dubai. Focusing on developing high-tier skills in prompt engineering for advanced AI systems in alignment with the
+- Dubai Universal Blueprint for Artificial Intelligence
+- Enterprise Prompt Engineering
+- AI Conversational Architecture
+- Autonomous AI Voice Systems
+- Dubai AI Blueprint Alignment
+- /assets/aistudio/muhammad-mayer-chishty-certificate_a1424490.pdf
+- Muhammad_Mayer_Chishty_Dubai_AI_Certificate.pdf
+- /images/dubai-future-foundation-certificate.webp
+- /images/dubai-future-foundation-certificate.png
+- One Million Prompters Certificate of Completion issued to Muhammad Mayer Chishty by Dubai Future Foundation
+
+### [projects.ts](src/data/projects.ts)
+
+- 01
+- DECORIUM ZONE
+- Real client website for a premier interior architecture & bespoke decor studio. Luxury portfolio gallery and client booking funnel.
+- Real Client
+- Interior Architecture
+- E-Commerce
+- React & Next.js
+- Spatial UI/UX
+- Custom Catalog
+- SEO Architecture
+- Appointment Booking
+- https://www.decoriumzone.com/
+- /images/decorium-zone.webp
+- /images/decorium-zone.png
+- #E02530
+- Deliver a commercial-grade digital storefront for an interior decor house showcasing bespoke furniture lines, materials, and architectural consultation bookings.
+- Architected a luxury, high-conversion web platform with refined typographic grid layouts, high-res visual galleries, and instant WhatsApp booking integration.
+- Live commercial production site running for Decorium Zone
+- Spatial room monograph & material detail lookbook
+- Direct inquiry funnel with high conversion rate
+- 02
+- SHAFIQUE PROPERTIES DHA
+- High-end real estate portal for premium DHA Lahore commercial & residential properties with interactive listings.
+- Real Estate
+- DHA Lahore
+- Property Portal
+- React
+- TypeScript
+- Property Filtering
+- DHA Sector Maps
+- Direct Agent Connect
+- https://shafique-properties-dha.vercel.app/
+- /images/shafique-properties-dha.webp
+- /images/shafique-properties-dha.png
+- #B3121B
+- DHA Lahore real estate buyers require verified listing data, high-resolution plot walkthroughs, and fast agent response times.
+- Engineered an authoritative property portal featuring phase-by-phase DHA listing filters, investment ROI calculators, and one-tap consultation booking.
+- Comprehensive DHA Lahore property inventory & phase breakdown
+- Mobile-first inquiry capture routing straight to sales executives
+- Clean, trustworthy luxury interface built for high-ticket buyers
+- 03
+- MARWA REAL ESTATE
+- Modern property portfolio & prime real estate agency showcase crafted for investors and luxury homebuyers.
+- Investment
+- Modern Web
+- Next-Gen Web Design
+- Interactive Catalog
+- Investment Calculator
+- Lead Routing
+- https://marwa-real-estate-orion.vercel.app/
+- /images/marwa-real-estate.webp
+- /images/marwa-real-estate.png
+- Elevate Marwa Real Estate from traditional property brokers to a modern digital agency attracting overseas investors.
+- Crafted an emerald-accented luxury property monograph highlighting residential towers, commercial plots, and verified developmental timelines.
+- Streamlined investor portfolio showcase with yield projections
+- Fast sub-second page transitions across property tiers
+- Direct WhatsApp consultation link with pre-filled property IDs
+- 04
+- ORION IVY REAL ESTATE 3D
+- orion-ivy-realestate-3d.vercel.app
+- Spatial 3D real estate experience powered by the autonomous Ivy AI Voice Agent for real-time client calls.
+- 3D WebGL
+- Ivy AI Voice Agent
+- Luxury Estates
+- Three.js & WebGL
+- Vapi AI Voice Integration
+- Spatial 3D Model
+- Real-Time Telephony
+- https://orion-ivy-realestate-3d.vercel.app/
+- /images/orion-ivy-realestate-3d.webp
+- /images/orion-ivy-realestate-3d.png
+- Eliminate manual lead intake delays by pairing an interactive 3D architectural viewer with an AI agent capable of answering voice inquiries in real time.
+- Integrated Three.js architectural rendering with Ivy AI — an autonomous voice agent that speaks naturally, qualifies buyers, and schedules private viewings 24/7.
+- Interactive 3D building exploration with smooth orbit controls
+- Live autonomous Ivy AI Voice Assistant answering calls on site
+- Instant client budget qualification and calendar sync
+- 05
+- LIVI DEVELOPERS
+- livi-developers-sm8p.vercel.app
+- Architectural developer portal featuring masterplan visualizers and the autonomous Livi AI Voice Agent.
+- Property Developer
+- Livi AI Voice Agent
+- Architecture
+- Developer Portal
+- AI Calling Agent
+- Masterplan Visualizer
+- Enterprise Lead Pipeline
+- https://livi-developers-sm8p.vercel.app/
+- /images/livi-developers.webp
+- /images/livi-developers.png
+- Large-scale property developers receive hundreds of repetitive investor inquiries across time zones that overwhelm human receptionists.
+- Deployed Livi Developers web hub with Livi AI voice agent embedded directly into the frontend, taking calls, explaining floor plans, and sending summaries.
+- 24/7 autonomous Livi AI voice receptionist handling buyer queries
+- Interactive floor plans and developmental milestone trackers
+- Automatic email and WhatsApp lead dispatch with call transcripts
+- 06
+- LIVA LUXURY CLOTHING STORE
+- High-fashion digital atelier & luxury e-commerce experience with tactile product storytelling and smooth animations.
+- Fashion & Apparel
+- Luxury E-Commerce
+- Editorial UI/UX
+- Haute Couture Editorial
+- Micro-Interactions
+- Smooth Checkout Flow
+- Lookbook Gallery
+- https://liva-luxury-clothing-store.vercel.app/
+- /images/liva-luxury-clothing.webp
+- /images/liva-luxury-clothing.png
+- Capture the tactile elegance of high-end fabrics and bespoke tailoring in a digital storefront that rivals European luxury houses.
+- Designed an editorial lookbook storefront with smooth image pan choreography, fabric detail zoom, and frictionless bespoke sizing guides.
+- Editorial runway lookbook with atmospheric typography
+- Sensory product cards with fluid hover transitions
+- Conversion-optimized mobile shopping experience
+- 07
+- EMPIRE CORE
+- empire-core-z1bq.vercel.app
+- Futuristic urban footwear and performance sneaker experience engineered with dynamic dark aesthetics.
+- Streetwear
+- Footwear E-Commerce
+- Dark Theme
+- Urban Streetwear UI
+- Dynamic Product Lab
+- 360 Sneaker Spin
+- Next-Gen Motion
+- https://empire-core-z1bq.vercel.app/
+- /images/empire-core.webp
+- /images/empire-core.png
+- Create a bold, high-octane sneaker drop site that energizes Gen-Z streetwear enthusiasts and collectors.
+- Engineered an industrial obsidian interface featuring limited-edition drop countdowns, dynamic sneaker spec breakdowns, and rapid cart checkout.
+- High-energy urban dark aesthetic with neon blue accents
+- Interactive sneaker specification and material breakdown
+- Sub-second cart and checkout journey built for drops
+- 08
+- SAFA 3D EXPERIENCE
+- safa-3d-experience.vercel.app
+- Luxury Haute Parfumerie website featuring real-time 3D interactive flacon bottles and olfactory note notes.
+- Haute Parfumerie
+- Luxury Brand
+- Three.js Flacon Glass
+- Olfactory Pyramids
+- Sensory Motion
+- VIP Order Funnel
+- https://safa-3d-experience.vercel.app/
+- /images/safa-3d-experience.webp
+- /images/safa-3d-experience.png
+- Translate the intangible luxury of niche perfumery and precious oud oils into an immersive 3D digital art piece.
+- Created a WebGL flacon showcase with interactive glass refraction, dynamic scent pyramid breakdowns, and private VIP sample order routing.
+- Real-time 3D glass perfume bottle with reflection & caustics
+- Interactive top, heart, and base olfactory note visualizer
+- Prestigious Middle Eastern luxury aesthetic tailored for UAE clients
+- 09
+- VERITAS SMARTWATCH
+- Next-generation wearable technology website showcasing biometric sensors and hardware engineering.
+- Wearable Tech
+- Hardware Showcase
+- Apple Aesthetic
+- Precision Hardware UI
+- Interactive Sensor Demos
+- Titanium Casing 3D
+- Tech Specs Grid
+- https://veritas-smartwatch.vercel.app/
+- /images/veritas-smartwatch.webp
+- /images/veritas-smartwatch.png
+- Present cutting-edge smartwatch hardware and biometric health software with Apple-caliber precision and clarity.
+- Built a cinematic hardware product page with micro-interaction sensor demos, battery life comparisons, and responsive spec tables.
+- Apple-level precision typography and dark titanium aesthetic
+- Interactive health sensor metrics and display modes
+- Global pre-order and reservation pipeline with zero friction
+- IN PROGRESS
+- CONFIDENTIAL BUILD IN LAB
+- COMING SOON
+- Another project is on its way.
+
+### [voiceAgents.ts](src/data/voiceAgents.ts)
+
+- Glow Theory
+- CLINIC SPECIALIST
+- Aesthetic Clinics & Medspas
+- Specialized for aesthetic medicine. Answers treatment FAQs, qualifies patient skin concerns, and books consultation slots.
+- SPECIALIZED MEDICAL AI
+- ● LIVE ACTIVE
+- /images/agent-glow-theory.webp
+- /images/agent-glow-theory.png
+- Glow Theory AI Voice Agent for aesthetic clinics and medspas
+- #E02530
+- Ivy
+- REAL ESTATE AGENT
+- Prime Luxury Real Estate
+- Trained on high-ticket property catalogs. Qualifies buyer budgets, provides area amenities breakdown, and arranges private viewings.
+- HIGH-NET-WORTH CONCIERGE
+- /images/agent-ivy.webp
+- /images/agent-ivy.png
+- Ivy AI Voice Agent for luxury real estate property inquiries
+- #B3121B
+- https://orion-ivy-realestate-3d.vercel.app/
+- Livi
+- DEVELOPER AGENT
+- Property Developers & Builders
+- Specialized for large development projects. Explains masterplans, multi-unit availability, and coordinates investor briefs directly.
+- INVESTOR PIPELINE
+- /images/agent-livi.webp
+- /images/agent-livi.png
+- Livi AI Voice Agent for property developers and builders
+- https://livi-developers-sm8p.vercel.app/
+- Hazel
+- CORE ASSISTANT
+- ORION Studio Ambassador
+- The primary voice receptionist for ORION IT SOLUTIONS. Explains web design packages, 3D WebGL solutions, and schedules founder discovery calls.
+- INTERACTIVE ON-SITE
+- ● VOICE ACTIVE
+- /images/hazel-mascot-face.webp
+- /images/hazel-mascot-face.png
+- Hazel Core Voice Receptionist for ORION IT SOLUTIONS
+- BakeBrief Phone Agent
+- PHONE AGENT
+- Bakery & Food Catering
+- Never misses an order during morning baking rushes. Collects custom cake themes, event dates, and sends instant WhatsApp summaries.
+- TELEPHONY & DISPATCH
+- /images/agent-bakebrief.webp
+- /images/agent-bakebrief.png
+- BakeBrief Phone Agent for bakery and catering order intake
+- Riley
+- ENTERPRISE INTAKE
+- B2B & Corporate Intake
+- Structured client qualification specialist. Asks targeted requirement questions, scores lead readiness, and routes tickets to CRM.
+- LEAD SCORING AI
+- /images/agent-riley.webp
+- /images/agent-riley.png
+- Riley AI Voice Agent for B2B and corporate lead qualification
+- New Assistant
+- BESPOKE PERSONA
+- Tailored to Your Industry
+- We build custom voice assistants for your unique operations. Custom voice tone, custom system prompt, and deep API integrations.
+- MODULAR ARCHITECTURE
+- ● READY TO DEPLOY
+- /images/agent-new-assistant.webp
+- /images/agent-new-assistant.png
+- Nova Custom Voice Assistant tailored to bespoke business workflows
+
+### [AiVoiceAgentsPage.tsx](src/pages/AiVoiceAgentsPage.tsx)
+
+- 01
+- 24/7 Instant Answering
+- Every inbound voice inquiry is answered in real time across evenings, weekends, and peak hours—never sent to hold music or voicemail.
+- #E02530
+- 02
+- Structured Lead Capture
+- Callers are guided through calm questions that capture their name, phone number, project requirement, and preferred booking window.
+- #B3121B
+- 03
+- End-to-End Automation
+- Finished calls parse into structured JSON automatically via Make.com to notify your team on WhatsApp Business Cloud and Gmail.
+- 04
+- Never Miss a Customer Call
+- During busy afternoons or simultaneous enquiries, your digital receptionist handles parallel conversations consistently with zero drop-off.
+- Appointment & Viewing Booking
+- Captures preferred dates, consultation types, and caller availability so your team confirms bookings immediately or connects calendar workflows on request.
+- Collects preferred day, slot, and enquiry type
+- Confirms next steps clearly before ending the call
+- Calendar integrations available on request
+- Domain-Trained Lead Qualification
+- Trained on your real service catalog, property portfolios, or clinic FAQs to answer buyer questions accurately and flag high-intent leads early.
+- Natural turn-taking with ultra-low latency
+- Custom prompts aligned to your brand tone
+- Prioritizes urgent requests cleanly
+- Structured CRM & Pipeline Hand-Off
+- Turns spoken conversations into clean JSON records—caller name, contact details, urgency, and full transcript—ready for executive follow-up.
+- Standardized payload passed via webhooks
+- Organized transcripts for warm follow-up
+- CRM connectors available on request
+- Instant WhatsApp & Email Dispatch
+- Routes validated caller summaries directly into WhatsApp Business Cloud alerts and Gmail notifications seconds after a customer finishes speaking.
+- Dual-branch automation via Make.com router
+- Mobile-ready WhatsApp alerts for founders
+- Audit-ready Gmail lead logs with full context
+- Real Estate & Property Developers
+- Qualify buyer budgets, answer DHA or masterplan project questions, and schedule private property viewings around the clock using personas like Ivy and Livi.
+- Featured Personas: Ivy & Livi
+- Aesthetic Clinics & Medspas
+- Answer treatment FAQs discreetly, collect skin and aesthetic consultation goals, and organize patient intake slots smoothly with clinic agents like Glow Theory.
+- Featured Persona: Glow Theory
+- Restaurants, Bakeries & Catering
+- Capture custom cake requests, table reservations, and event catering enquiries during service rushes without pulling kitchen or front-desk staff away from guests.
+- Featured Persona: BakeBrief Phone Agent
+- Creative Studios & Service Agencies
+- Greet prospective brand clients professionally, explain core web or design retainers, score project readiness, and route qualified briefs straight to the founder.
+- Featured Personas: Hazel & Riley
+- Vapi
+- Live Voice Agent Runtime
+- IMPLEMENTED IN PRODUCTION
+- Powers Hazel’s live voice session orchestration with responsive turn detection and low-latency dialogue.
+- ElevenLabs
+- Voice Synthesis Stack
+- SUPPORTED WORKFLOW STACK
+- Delivers warm neural speech and voice webhook triggers paired with ORION’s structured JSON extraction pipeline.
+- Make.com
+- Automation Router
+- IMPLEMENTED ARCHITECTURE
+- Parses finished call payloads into JSON and routes multi-branch alerts to WhatsApp Business Cloud and email.
+- Gmail
+- Executive Email Summaries
+- IMPLEMENTED VIA MAKE.COM
+- Delivers formatted enquiry briefs with caller details, requested date, and conversation transcript straight to your inbox.
+- CRM & Calendar Extensions
+- Extended Business Connectors
+- AVAILABLE ON REQUEST
+- #A8A398
+- Two-way calendar sync, custom CRM connectors, or regional telephony trunks for Pakistan and UAE are available on request.
+- Discovery & Call Mapping
+- We audit your common customer questions, booking rules, and lead qualification criteria to design a tailored conversation flow.
+- Persona & Knowledge Setup
+- We configure the voice persona, greeting tone, guardrails, and verified business FAQs so every answer stays accurate.
+- WhatsApp & Email Wiring
+- We connect Make.com webhooks, JSON parsing, WhatsApp alerts, and Gmail summaries—plus CRM or calendar extensions on request.
+- Testing & Handover
+- We test latency, accents, and edge cases with your team before launch, backed by clear documentation and optional monthly care.
+- What is an AI voice agent?
+- An AI voice agent is an autonomous digital receptionist that holds natural, two-way spoken conversations on your website or phone line. Rather than forcing callers through keypad menus, it understands plain speech, answers from your verified business knowledge, captures booking details, and sends a structured summary to your team.
+- How do AI voice agents work?
+- Speech recognition transcribes caller audio in milliseconds. A domain-trained language model checks your approved FAQs and qualification steps, then responds through natural neural voice synthesis. Once the call ends, Make.com extracts key fields—name, phone, and preferred date—and triggers WhatsApp and Gmail alerts.
+- AI voice agent vs a traditional receptionist — how do they compare?
+- A human receptionist brings nuanced in-person hospitality during office hours, while an AI voice agent eliminates after-hours missed calls, handles parallel enquiries instantly, and logs structured lead records every time. Many teams in Pakistan and the UAE pair both so staff focus on qualified consultations.
+- How much does an AI voice agent cost?
+- Investment varies by scope—from an inquiry assistant to CRM workflows or a complete flagship digital ecosystem. Review our four implementation tiers in PKR and AED inside the Pricing section above. AI usage, telephony, and optional monthly care plans are billed separately.
+- Can ORION connect the agent to WhatsApp and email workflows?
+- Yes. Our Make.com router sends parsed caller summaries directly to WhatsApp Business Cloud and Gmail. Additional CRM and calendar connectors are available on request.
+- Live Client Project
+- orion-ivy-realestate-3d.vercel.app
+- Interactive Demo · Ivy AI Voice Agent
+- livi-developers-sm8p.vercel.app
+- Interactive Demo · Livi AI Voice Agent
+- Showcase Demo · Real Estate Portal
+- Showcase Demo · Property Portfolio
+- item.id === id)) .filter((item): item is NonNullable
+- p.domain === meta.domain); return project ?
+- button[aria-label="Talk to Hazel, our AI receptionist"]
+- /#ai
+- /
+- BACK TO ORION STUDIO HOME
+- 24/7 CONVERSATIONAL VOICE ARCHITECTURE
+- DEDICATED SOLUTION · PAKISTAN & UAE
+- clamp(1.95rem, 4.3vw, 3.85rem)
+- AI Voice Agents for Business That
+- Turn missed enquiries into qualified consultations. ORION IT SOLUTIONS builds natural-sounding AI voice receptionists that answer customer calls 24/7, qualify project requirements, capture appointments, and dispatch instant summaries to your WhatsApp and Gmail.
+- /#contact
+- Book a Free Consultation
+- Explore Live Demos
+- AVAILABILITY
+- 24/7 Reception
+- WORKFLOW DISPATCH
+- WhatsApp & Email
+- MARKETS SERVED
+- Pakistan & UAE
+- /images/ai-voice-neural-sphere.webp
+- /images/ai-voice-neural-sphere.png
+- ORION Neural AI Voice Agent Architecture Sphere for 24/7 Business Call Handling
+- LIVE ON-SITE RECEPTIONIST
+- HAZEL · VAPI VOICE ENGINE
+- TALK TO HAZEL
+- NATURAL TURN DETECTION
+- ● READY FOR ENQUIRIES
+- 01 / INTRODUCTION
+- WHAT AN AI VOICE
+- AGENT ACTUALLY IS.
+- Too many businesses still lose qualified prospects to unanswered rings, busy reception desks, or rigid keypad menus. When a buyer checks a DHA Lahore listing, compares aesthetic clinic treatments in Dubai, or books after hours, immediate response wins the client.
+- An
+- AI voice agent for business
+- replaces voicemail with a conversational receptionist that listens naturally, answers follow-up questions in real time, and captures complete booking details cleanly.
+- ORION builds each voice assistant around a fast three-stage loop: low-latency speech recognition, domain-trained reasoning using your business knowledge, and automated Make.com dispatch to WhatsApp and Gmail.
+- /images/glass-device-showcase.webp
+- /images/glass-device-showcase.png
+- ORION multi-device AI voice agent web and mobile enquiry interface showcase
+- HOW EVERY CALL MOVES IN REAL TIME
+- 1. SPEECH RECOGNITION
+- Listens naturally to customer questions without forcing rigid menu choices.
+- 2. DOMAIN REASONING & VOICE REPLY
+- Answers using your verified service knowledge and captures qualification fields.
+- 3. STRUCTURED ACTION DISPATCH
+- Sends organized JSON transcripts and lead details to WhatsApp and Gmail.
+- 02 / COMMERCIAL IMPACT
+- BUILT SO NO
+- LEAD GOES COLD.
+- Practical operational advantages for busy service teams, clinics, developers, and studio founders.
+- ${item.accent}1F
+- ${item.accent}66
+- 03 / CORE CAPABILITIES
+- CONVERSATION TO
+- CLEAN WORKFLOW.
+- From initial voice greeting to structured lead dispatch, every capability is engineered for reliability.
+- INSPECT INTERACTIVE NODE FLOW
+- ${feat.accent}1A
+- ${feat.accent}55
+- 04 / SECTOR SPECIALISATION
+- TAILORED FOR
+- HIGH-INQUIRY TEAMS.
+- Configured with industry-specific scripts, terminology, and qualification flows across Pakistan and the UAE.
+- ${ind.accent}1F
+- ${ind.accent}66
+- SEE DEMO ↓
+- 05 / LIVE DEMONSTRATIONS
+- EXPERIENCE OUR
+- VOICE ASSISTANTS.
+- Test Hazel directly inside this browser or explore ORION’s specialized real estate and clinic voice assistants.
+- VIEW ALL 7 PERSONAS ON HOMEPAGE
+- ${agent.accentHex}66
+- TALK TO HAZEL LIVE
+- ) : agent.liveDemoUrl ? (
+- noopener noreferrer
+- OPEN INTERACTIVE DEMO
+- INSPECT SHOWCASE CARD
+- 06 / TECHNICAL ECOSYSTEM
+- PROVEN STACK &
+- INTEGRATIONS.
+- Built on battle-tested conversational AI and automation orchestration, with custom business connectors available on request.
+- ${intItem.statusColor}55
+- ${intItem.statusColor}1A
+- VERIFIED AUTOMATION PIPELINE
+- /images/automation-make.webp
+- /images/automation-make.png
+- ORION Make.com automation scenario routing ElevenLabs voice webhooks into WhatsApp and Gmail
+- Every voice call parses cleanly into JSON before splitting to WhatsApp Business Cloud and Gmail alerts.
+- 07 / DEPLOYMENT PROCESS
+- HOW ORION DEPLOYS
+- YOUR VOICE AGENT.
+- A structured, founder-led rollout engineered to take your voice receptionist from brief to live operation smoothly.
+- 08 / PRICING & PACKAGES
+- 09 / CASE STUDIES & DEMOS
+- REAL CLIENT WORK
+- & INTERACTIVE DEMOS.
+- Explore live commercial work alongside interactive 3D and AI voice-agent showcase environments.
+- /#projects
+- VIEW ALL 9 PROJECTS ON HOME
+- ${project.name} — ${project.statusBadge} web interface preview
+- VISIT LIVE PROJECT
+- CASE STUDY →
+- 10 / FREQUENTLY ASKED QUESTIONS
+- AI VOICE AGENT
+- ANSWERS.
+- Clear explanations covering architecture, receptionist comparisons, integrations, and scoping.
+- duration: 0.28
+- DIRECT FOUNDER DISCOVERY CALL
+- clamp(1.85rem, 4vw, 3.25rem)
+- Book a Free AI Voice-Agent
+- Consultation.
+- Speak directly with Muhammad Mayer Chishty about your customer call volume, WhatsApp & email workflows, and deployment timeline for Pakistan or UAE markets.
+- BOOK ON WHATSAPP (+92 316 4338095)
+- OPEN CONTACT BRIEF FORM
+
+### [Navbar.tsx](src/components/Navbar.tsx)
+
+- HOME
+- ABOUT
+- SERVICES
+- AI AUTOMATION
+- PROJECTS
+- FOUNDER
+- CREDENTIALS
+- PRICING
+- CONTACT
+- /ai-voice-agents-for-business
+- = 0; i--)
+- /
+- /${item.href === '#home' ? '' : item.href}
+- Primary Navigation
+- duration: 0.35
+- /${item.href}
+- duration: 0.18
+- /#services
+- ALL STUDIO SERVICES
+- AI VOICE AGENTS FOR BUSINESS
+- https://wa.me/923164338095?text=Hello%20ORION%20IT%20SOLUTIONS%2C%20I%20would%20like%20to%20book%20an%20appointment.
+- noopener noreferrer
+- BOOK APPOINTMENT
+- Close navigation menu
+- Open navigation menu
+- blur(0px)
+- blur(24px)
+- duration: 0.28
+- NAVIGATION CONSTELLATION
+- duration: 0.3
+- 0
+- LAHORE, PAKISTAN
+- WHERE BRANDS BECOME STARS
+
+### [Footer.tsx](src/components/Footer.tsx)
+
+- Website Design & Development
+- /#services
+- UI/UX Design
+- Graphic Design & Brand Identity
+- Architecture & Interior Websites
+- /#projects
+- AI Automation & Workflows
+- /#ai
+- AI Voice Agents for Business
+- /ai-voice-agents-for-business
+- WhatsApp (+92 316 4338095)
+- Email (muhammadmayerchishty@gmail.com)
+- mailto:muhammadmayerchishty@gmail.com
+- Instagram (@mayeroutreach_1)
+- https://www.instagram.com/mayeroutreach_1
+- LinkedIn
+- https://www.linkedin.com/in/muhammad-mayer-chishty-8b269341a/
+- Founder Portfolio
+- https://muhammad-mayer-portfolio.vercel.app/
+- /#
+- /
+- /${hash === '#home' ? '' : hash}
+- /#faq
+- Where Brands Become Stars.
+- Founder-led digital studio in Lahore, Pakistan crafting premium websites, brand identities, and AI-powered enquiry experiences.
+- noopener noreferrer
+- QUICK LINKS
+- /${item.href === '#home' ? '' : item.href}
+- SERVICES
+- CONTACT
+- +92 316 4338095
+- muhammadmayerchishty@gmail.com
+- Lahore, Pakistan
+- FOUNDER PORTFOLIO
+- FAQs
+- ORION IT SOLUTIONS
+- Back to top
+
+### [OrionLogo.tsx](src/components/OrionLogo.tsx)
+
+- inline-flex items-center gap-3 select-none ${className}
+- /images/orion-logo.svg
+- Orion IT Solutions Logo
+- ORION
+- IT SOLUTIONS
+- http://www.w3.org/2000/svg
+- 28
+- 36
+- 208
+- 204
+- userSpaceOnUse
+- 0%
+- 48%
+- 100%
+- 24
+- 180
+- 195
+- 0.88
+- 50%
+- 0.55
+- 0.75
+- 78
+- 162
+- 0.45
+- 0.9
+- 35%
+- 30%
+- 68%
+- 75%
+- 38%
+- 78%
+- 0.6
+- 60%
+- 0.2
+- 0
+- 0.18
+- 80
+- 158
+- 160
+- 82
+- 2.2
+- duration: 0.9
+- 18
+- duration: 1.25
+- 3.5
+- duration: 0.5
+- 80px 158px
+- 10.5
+- duration: 0.55
+- 120px 120px
+- 120
+- 38
+- 15.5
+- 160px 82px
+
+### [LoadingScreen.tsx](src/components/LoadingScreen.tsx)
+
+- orion_intro_loader_seen_v1
+- 1
+- Escape
+- blur(8px)
+- duration: 0.55
+- Summoning ORION IT Solutions
+- blur(26px)
+- SKIP →
+- ORION
+- IT SOLUTIONS
+- Summoning ORION ...
+- repeat(${TOTAL_SEGMENTS}, minmax(0, 1fr))
+
+### [CredentialsMarquee.tsx](src/components/CredentialsMarquee.tsx)
+
+- translate3d(0, 0, 0)
+- 0)
+- translate3d(${finalX.toFixed(2)}px, 0, 0)
+- ${groupIndex}-${item}
+
+### [ProjectPosterCarousel.tsx](src/components/ProjectPosterCarousel.tsx)
+
+- FlickityInstance; declare global
+- https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js
+- https://unpkg.com/flickity@2/dist/flickity.min.css
+- | null = null; function loadFlickityFromCdn(): Promise
+- link[href="${FLICKITY_CSS_URL}"]
+- typeof window !== 'undefined' && window.innerWidth
+- perspective(1200px) translate3d(0, 0, ${zDepth.toFixed( 1 )}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})
+- = Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if (Math.abs(delta)
+- 0; const goingPrev = delta
+- 45)
+- translate3d(${-activeIndex * cardStridePx}px, 0, 0)
+- Enter
+- Inspect ${project.name}
+- ${project.name} Poster Preview
+- Previous project
+- Next project
+- CASE STUDY
+- noopener noreferrer
+- VISIT LIVE
+
+### [SectionHeading.tsx](src/components/SectionHeading.tsx)
+
+- h1
+- h2
+- 0)
+- 0px 0px -28px 0px
+- text-center mx-auto max-w-4xl
+- text-left max-w-4xl
+- inline-flex items-center gap-2.5 mb-4 sm:mb-5 ${ align === 'center' ? 'justify-center' : 'justify-start' } horror-reveal-word ${revealed ? 'is-revealed' : ''}
+- clamp(2.15rem, 4.9vw + 0.65rem, 4.8rem)
+- clamp(1.9rem, 3.8vw + 0.55rem, 3.9rem)
+- ${firstLine} ${secondLine}
+- horror-reveal-word ${revealed ? 'is-revealed' : ''}
+- clamp(0.95rem, 0.5vw + 0.85rem, 1.125rem)
+
+### [SafeImage.tsx](src/components/SafeImage.tsx)
+
+- .png$1
+- .webp$2
+- block w-full h-full
+- ORION Visual Preview
+- ${width} / ${height}
+- 36px 36px
+- ORION IT SOLUTIONS
+
+### [WhatsAppButton.tsx](src/components/WhatsAppButton.tsx)
+
+- BOOK ON WHATSAPP
+- noopener noreferrer
+- Book an appointment with Orion IT Solutions on WhatsApp
+- 2.5s
+- 22
+
+### [AiAssistantDock.tsx](src/components/ai/AiAssistantDock.tsx)
+
+- import('./ChatDrawer')); export function AiAssistantDock()
+- ./ChatDrawer
+- (prefers-reduced-motion: reduce)
+- calc(24px + env(safe-area-inset-right, 0px))
+- calc(24px + 56px + 24px + env(safe-area-inset-bottom, 0px))
+- Chat with ORION AI
+- duration: 0.45
+- blur(12px)
+- AI
+
+### [VoiceAgentButton.tsx](src/components/ai/VoiceAgentButton.tsx)
+
+- ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}
+- Demo mode — add your Vapi Public Key & Assistant ID in src/lib/aiConfig.ts
+- Ready for your voice enquiry
+- Requesting microphone permission...
+- Connecting to Hazel...
+- Microphone muted
+- Listening...
+- Hazel is speaking...
+- Call ended. Thank you for speaking with Hazel.
+- Microphone access was denied. Please allow it in your browser settings.
+- (prefers-reduced-motion: reduce)
+- Hazel AI Voice Receptionist
+- blur(12px)
+- /images/hazel-mascot-face.webp
+- /images/hazel-mascot-face.png
+- Failed to load Hazel mascot image:
+- 24
+- 5
+- 17
+- 19
+- 7
+- 1
+- 5.5
+- 16.5
+- 2
+- 12
+- 2.4
+- 18.5
+- 7.5
+- Hazel
+- ORION AI RECEPTIONIST
+- Close Hazel voice panel
+- duration: 0.09
+- easeOut
+- easeInOut
+- duration: 0.2
+- DEMO MODE • START CALL
+- noopener noreferrer
+- CHAT ON WHATSAPP
+- ) : isCallActive ? (
+- Unmute microphone
+- Mute microphone
+- UNMUTE
+- MUTE
+- END CALL
+- ) : status === 'error' ? (
+- RETRY MICROPHONE
+- TRY AGAIN
+- ALLOW MIC IN BROWSER...
+- CONNECTING...
+- CALL AGAIN
+- START CALL
+- Calls use an AI assistant and your microphone. By starting, you agree to voice processing by our provider.
+- Talk to Hazel, our AI receptionist
+- duration: 0.45
+- duration: 0
+- duration: 3
+- duration: 2.2
+- 10
+- duration: 2.6
+- 9
+- duration: 2.9
+- 8
+- 1.2s
+- 1.8s
+- duration: 0.9
+- duration: 8
+- Hazel — ORION AI Voice Receptionist
+- duration: 0.6
+- LIVE
+
+### [ChatDrawer.tsx](src/components/ai/ChatDrawer.tsx)
+
+- (prefers-reduced-motion: reduce)
+- ${Math.min(el.scrollHeight, maxHeight)}px
+- Escape
+- Tab
+- button:not([disabled]), [href], textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])
+- Enter
+- 100%
+- duration: 0.05
+- duration: 0.35
+- blur(12px)
+- /images/orion-logo.svg
+- ORION AI
+- ONLINE • TYPICALLY REPLIES IN SECONDS
+- Close ORION AI chat drawer
+- Message ORION AI
+- Ask about websites, AI agents, or booking...
+- Send message
+- AI responses may be imperfect. For urgent matters use
+- noopener noreferrer
+- WhatsApp
+
+### [ChatMessage.tsx](src/components/ai/ChatMessage.tsx)
+
+- 0
+- flex flex-col ${isUser ? 'items-end' : 'items-start'}
+- Failed to send. Retry
+
+### [TypingIndicator.tsx](src/components/ai/TypingIndicator.tsx)
+
+- ORION AI is typing
+- duration: 1.1
+- easeInOut
+
+### [App.tsx](src/App.tsx)
+
+- ./three/StarfieldCanvas
+- ./sections/AboutSection
+- ./sections/ServicesSection
+- ./sections/FounderSection
+- ./sections/ProjectsSection
+- ./sections/AiSection
+- ./sections/ProcessSpecialtyFaqSection
+- ./sections/CertificationsSection
+- ./sections/PricingSection
+- ./pages/AiVoiceAgentsPage
+- SKIP TO MAIN CONTENT
+- /ai-voice-agents-for-business
+
+### [useChat.ts](src/hooks/useChat.ts)
+
+- orion_ai_chat_messages_v1
+- Hi, I'm ORION AI. I can tell you about our websites, branding and AI automation services, or help you book an appointment. How can I help?
+- Our services
+- Architecture & interior websites
+- AI voice agents
+- Book an appointment
+- xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx
+- 0)
+- Promise
+- getOrCreateSessionId()); const [messages, setMessages] = useState
+- loadStoredMessages()); const [isSending, setIsSending] = useState
+- m.id === messageId ?
+
+### [useVoiceAgent.ts](src/hooks/useVoiceAgent.ts)
+
+- Promise
+- Could not connect to Hazel voice assistant.
+- not allowed
+- audio input
+- void): VoiceAgentController
+- [Hazel Vapi Stop Error]:
+- Microphone access requires a secure connection (HTTPS or localhost).
+- Microphone access is not supported in this browser.
+- [Hazel Microphone Permission Error]:
+- NotFoundError
+- DevicesNotFoundError
+- No microphone was found. Please connect a microphone or headset and try again.
+- NotReadableError
+- TrackStartError
+- Your microphone is currently in use by another app. Close other audio apps and try again.
+- NotAllowedError
+- PermissionDeniedError
+- SecurityError
+- Microphone permission was denied. Click the lock/settings icon in your browser address bar, set Microphone to Allow, and tap Try Again.
+- Microphone access was blocked. Please allow microphone permission in your browser settings and tap Try Again.
+- @vapi-ai/web
+- Vapi SDK failed to load (constructor not found)
+- [Hazel Vapi Camera/Mic Error]:
+- [Hazel Vapi non-critical audio warning]:
+- [Hazel Vapi Error]:
+- [Hazel Vapi Preload Error]:
+- [Hazel Vapi Start Error]:
+- [Hazel Vapi Mute Error]:
+
+### [chatApi.ts](src/lib/chatApi.ts)
+
+- https://hook.eu1.make.com/YOUR_WEBHOOK_ID
+- Thanks! Our team has received your message and will reply shortly.
+- Thanks for your message! Our automation is being finalised. Meanwhile you can book directly on WhatsApp.
+- We craft premium websites, UI/UX design systems, brand identities, interactive portfolios, and 24/7 AI voice & workflow automations. Thanks for your message! Our automation is being finalised. Meanwhile you can book directly on WhatsApp.
+- Architecture & interior design studios are our flagship speciality — we build spatial project showcases, interactive monographs, and private consultation funnels. Thanks for your message! Our automation is being finalised. Meanwhile you can book directly on WhatsApp.
+- Our AI Voice Receptionists answer incoming calls 24/7, qualify leads, and dispatch instant summaries to your WhatsApp and Gmail. Thanks for your message! Our automation is being finalised. Meanwhile you can book directly on WhatsApp.
+- We would love to schedule a consultation with Muhammad Mayer Chishty. Thanks for your message! Our automation is being finalised. Meanwhile you can book directly on WhatsApp.
+- http
+- YOUR_WEBHOOK_ID
+- [ORION AI Chat] VITE_MAKE_WEBHOOK_URL is not configured yet. Running in Demo Mode.
+- POST
+- Content-Type
+- Webhook responded with HTTP ${response.status}
+- 0)
+
+### [index.html](index.html)
+
+- UTF-8
+- width=device-width, initial-scale=1.0
+- ORION IT Solutions | AI Voice Agents & 3D Web
+- ORION IT Solutions builds custom 24/7 AI voice receptionists and Apple-level 3D web experiences for real estate and aesthetic clinics in Pakistan and UAE.
+- #050506
+- https://orion-it-solutions-voice-agent.vercel.app/
+- ORION IT SOLUTIONS
+- https://orion-it-solutions-voice-agent.vercel.app/images/orion-logo.svg
+- ORION IT SOLUTIONS Emblem
+- en_US
+- @mayeroutreach_1
+- /images/orion-logo.svg
+- https://fonts.googleapis.com
+- https://fonts.gstatic.com
+- https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@600;700&display=swap
+- @context
+- https://schema.org
+- @graph
+- @type
+- WebSite
+- @id
+- https://orion-it-solutions-voice-agent.vercel.app/#website
+- https://orion-it-solutions-voice-agent.vercel.app/#organization
+- inLanguage
+- en-US
+- WebPage
+- https://orion-it-solutions-voice-agent.vercel.app/#webpage
+- isPartOf
+- https://orion-it-solutions-voice-agent.vercel.app/#service
+- Organization
+- Where Brands Become Stars
+- Founder-led digital studio in Lahore, Pakistan crafting luxury 3D websites, bespoke brand identities, and autonomous AI voice agents for enterprise and boutique brands across Pakistan and UAE.
+- muhammadmayerchishty@gmail.com
+- +92 316 4338095
+- areaServed
+- Country
+- Pakistan
+- United Arab Emirates
+- PostalAddress
+- addressLocality
+- Lahore
+- addressRegion
+- Punjab
+- addressCountry
+- PK
+- https://orion-it-solutions-voice-agent.vercel.app/#founder
+- sameAs
+- https://www.instagram.com/mayeroutreach_1
+- https://www.linkedin.com/in/muhammad-mayer-chishty-8b269341a/
+- https://muhammad-mayer-portfolio.vercel.app/
+- ProfessionalService
+- priceRange
+- PKR 55,000 - PKR 225,000 / AED 1,500 - AED 5,000
+- hasOfferCatalog
+- OfferCatalog
+- ORION Implementation Packages
+- itemListElement
+- Offer
+- ORION Digital Presence
+- Foundation Website & Visual Identity (PKR 55,000 / AED 1,500)
+- ORION Intelligent Reception
+- 24/7 AI Customer Assistant (PKR 95,000 / AED 2,500)
+- ORION Business Automation
+- Streamlined Lead & Booking Pipelines (PKR 125,000 / AED 3,000)
+- ORION Complete Business System
+- End-to-End Enterprise Growth Engine (PKR 225,000 / AED 5,000)
+- Person
+- Muhammad Mayer Chishty
+- jobTitle
+- Founder & Creative Director
+- https://orion-it-solutions-voice-agent.vercel.app/images/founder.webp
+- worksFor
+- FAQPage
+- https://orion-it-solutions-voice-agent.vercel.app/#faq
+- mainEntity
+- Question
+- What does ORION IT SOLUTIONS do?
+- acceptedAnswer
+- Answer
+- ORION IT SOLUTIONS is a founder-led digital studio in Lahore, Pakistan crafting premium websites, UI/UX interfaces, brand identities, digital portfolios, and AI-powered automation & voice enquiry systems for modern businesses.
+- Do you work with clients outside Lahore or Pakistan?
+- Yes, available for freelance and remote projects. We collaborate seamlessly with clients and studios globally through structured digital workflows and direct communication.
+- Can you build a website for my architecture or interior design firm?
+- Yes — architecture and interior design websites are one of our core specialities. We design cinematic project showcases, interactive digital portfolios, and tailored enquiry flows that reflect the spatial quality of your firm.
+- What is an AI voice agent and how can it help my business?
+- An AI voice agent is a 24/7 virtual receptionist that answers incoming phone calls naturally, captures caller details and project requirements, and routes structured lead summaries directly to your WhatsApp and Email.
+- How long does a website take?
+- Typically 1 to 3 weeks depending on scope, number of custom pages, 3D/interactive features, and AI automation integrations.
+- How do I book an appointment?
+- Click Book Appointment to chat on WhatsApp, or use the quick booking form in the Contact section below to send your project details directly to our WhatsApp.
+- OkjN1KEfwXywJKQ7UIZHJkUUW8_-CPWBdoNWD1fALSY
+- ORION IT Solutions - AI Voice Agents & 3D Web Development
+- /src/main.tsx
+
+### [llms.txt](public/llms.txt)
+
+~~~~text
+# ORION IT SOLUTIONS
+
+> Where Brands Become Stars. Custom 24/7 AI voice receptionists, Apple-level 3D web experiences, and business automation pipelines for Pakistan and UAE.
+
+- Website: https://orion-it-solutions-voice-agent.vercel.app/
+- AI Voice Agents Landing Page: https://orion-it-solutions-voice-agent.vercel.app/ai-voice-agents-for-business
+- Sitemap: https://orion-it-solutions-voice-agent.vercel.app/sitemap.xml
+- Location: Lahore, Punjab, Pakistan
+- Markets Served: Pakistan (Lahore, Karachi, Islamabad) & United Arab Emirates (Dubai, Abu Dhabi, Sharjah)
+- Phone / WhatsApp: +92 316 4338095
+- Email: muhammadmayerchishty@gmail.com
+- Founder & Creative Director: Muhammad Mayer Chishty
+
+## About Us
+ORION IT SOLUTIONS is a founder-led digital studio in Lahore, Pakistan crafting premium websites, UI/UX interfaces, brand identities, architecture and interior design digital portfolios, and AI-powered voice and workflow automation systems across Pakistan and the UAE.
+
+## Core Services
+
+### 1. Website Design & Development
+- Custom websites built with React, TypeScript, Vite, and Next.js.
+- Architecture & Interior Design Firm Websites and Digital Portfolios (LIVA Interior Design, Empire Core Contracting, ARC STUDIO Spatial Monograph, Shafique Properties DHA, Marwa Real Estate).
+
+### 2. 3D Interactive Experiences
+- Real-time Three.js / WebGL scenes with lazy loading and adaptive hardware quality tiers (low, mid, high).
+- Interactive spatial portfolios and dynamic product showcases (LAVA LUXURY Perfume Brand Showcase).
+
+### 3. AI Voice Agents & Workflow Automations
+- Dedicated Route: https://orion-it-solutions-voice-agent.vercel.app/ai-voice-agents-for-business
+- Hazel (ORION Live Site Receptionist powered by Vapi) plus specialized personas for real estate, aesthetic clinics, bakeries, creative agencies, and hospitality: Ivy (ORION Property Holdings), Livi (Livi Developers), Glow Theory (Aesthetic Clinic), Riley (Creative Agency Concierge), BakeBrief (Custom Bakery & Events), and TableOne (Hospitality Reservations).
+- Make.com webhook routing pipeline parsing ElevenLabs voice call payloads into JSON and dispatching WhatsApp Business Cloud and Gmail alerts.
+
+## Service Packages & Pricing (PKR & AED)
+Note: AI usage, telephony, and monthly care plans are charged separately. Milestone terms: 50% advance, Build & Review, Final 50% & Handover.
+
+1. **ORION Digital Presence** — PKR 55,000 / AED 1,500
+   - Foundation Website & Visual Identity: up to 5 custom-designed pages, mobile-responsive layout, portfolio showcase, contact form & WhatsApp integration, basic on-page SEO, deployment and handover.
+2. **ORION Intelligent Reception** — PKR 95,000 / AED 2,500
+   - 24/7 AI Customer Assistant: AI inquiry assistant (website or voice, as scoped), business FAQs training, lead collection, notifications & dispatch, one agreed integration, testing and handover.
+3. **ORION Business Automation** — PKR 125,000 / AED 3,000
+   - Streamlined Lead & Booking Pipelines: full CRM setup & configuration, lead capture workflow, automated client notifications, follow-up workflow, booking or calendar integration, basic analytics reporting.
+4. **ORION Complete Business System (Flagship)** — PKR 225,000 / AED 5,000
+   - End-to-End Enterprise Growth Engine: custom website experience, autonomous AI inquiry assistant, comprehensive lead qualification, CRM pipeline integration, consultation booking workflow, multi-step follow-ups, deployment & team training.
+
+### Optional Monthly Care Plans
+- **Website Care**: PKR 5,000 / mo | AED 150 / mo
+- **AI System Care**: PKR 12,000 / mo | AED 350 / mo
+- **Automation Care**: PKR 15,000 / mo | AED 450 / mo
+- **Managed Business System**: PKR 25,000 / mo | AED 700 / mo
+
+## Founder & Credentials
+- **Muhammad Mayer Chishty** — Founder & Creative Director
+- Certified in **One Million Prompters** (Dubai Future Foundation / One Million Prompters Initiative)
+- Portfolio: https://muhammad-mayer-portfolio.vercel.app/
+- LinkedIn: https://www.linkedin.com/in/muhammad-mayer-chishty-8b269341a/
+- Instagram: https://www.instagram.com/mayeroutreach_1
+~~~~
+
+## Static image reference check
+
+Existing literal PNG, WebP, JPEG and SVG paths under /images resolve in public.
+
+## Authorised SEO update — 2026-12-11
+Canonical domain: https://orionitsolutions.pro/. The user authorised public role labels to use Mayer instead of prior titles, global business targeting, and Video Editing & Brand Visuals. Established section IDs and asset filenames remain for compatibility. src/data/seo-content.ts now supplies the exact visible FAQ answers and JSON-LD for both routes; public/llms.txt and llms-full.txt describe the three requested service groups.
